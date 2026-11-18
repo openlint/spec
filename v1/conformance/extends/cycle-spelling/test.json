@@ -1,0 +1,14 @@
+{
+  "for": [
+    "/req/extends/no-cycle"
+  ],
+  "class": "ruleset-core",
+  "purpose": "A ruleset that extends a ruleset in another directory, which extends it back through `..`, is invalid.",
+  "ruleset": "ruleset.yaml",
+  "files": [
+    "nested/other.yaml"
+  ],
+  "expect": {
+    "ruleset": "invalid"
+  }
+}

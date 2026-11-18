@@ -1,0 +1,15 @@
+{
+  "for": [
+    "/req/extends/no-cycle"
+  ],
+  "class": "ruleset-core",
+  "purpose": "A ruleset is valid when two rulesets in different directories extend `./nested/base.yaml`, which identifies a different ruleset from each.",
+  "ruleset": "ruleset.yaml",
+  "files": [
+    "nested/base.yaml",
+    "nested/nested/base.yaml"
+  ],
+  "expect": {
+    "ruleset": "valid"
+  }
+}
