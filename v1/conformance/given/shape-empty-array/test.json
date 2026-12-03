@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "A rule with `given: []` is invalid.",
   "ruleset": "ruleset.yaml",
   "expect": {

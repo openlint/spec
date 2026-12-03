@@ -2,6 +2,7 @@
   "for": [
     "/req/overrides/aliases"
   ],
+  "class": "linter-core",
   "purpose": "A rule an override defines resolves aliases against the override's, which take precedence over the ruleset's alias of the same name.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

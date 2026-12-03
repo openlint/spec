@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "A ruleset whose `extends` is an array mixing a string and a tuple is valid.",
   "ruleset": "ruleset.yaml",
   "files": [

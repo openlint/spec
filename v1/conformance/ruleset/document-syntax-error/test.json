@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/document"
   ],
+  "class": "ruleset-core",
   "purpose": "A ruleset that is neither JSON nor YAML, here an unclosed flow sequence, is invalid.",
   "ruleset": "ruleset.yaml",
   "expect": {

@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "`then` as a single invocation and as an array of them are both valid.",
   "ruleset": "ruleset.yaml",
   "expect": {

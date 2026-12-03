@@ -2,6 +2,7 @@
   "for": [
     "/req/overrides/reject-unknown-shorthand"
   ],
+  "class": "linter-core",
   "purpose": "A shorthand in an applying override for a rule the ruleset defines itself sets its severity.",
   "ruleset": "ruleset.yaml",
   "expect": {

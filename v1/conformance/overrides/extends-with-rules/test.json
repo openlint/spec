@@ -2,6 +2,7 @@
   "for": [
     "/req/overrides/extends"
   ],
+  "class": "linter-core",
   "purpose": "An applying override with `extends` and `rules` adds to the rulesets the ruleset extends: `a`, `b`, and `r` all run.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

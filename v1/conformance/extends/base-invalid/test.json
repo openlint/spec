@@ -2,6 +2,7 @@
   "for": [
     "/req/linter/reject-invalid"
   ],
+  "class": "linter-core",
   "purpose": "A ruleset that extends a ruleset with an invalid `given` is rejected.",
   "ruleset": "ruleset.yaml",
   "files": [

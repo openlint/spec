@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "A file-scoped override with `rules`, `extends`, `formats`, `parserOptions`, and `aliases` is valid.",
   "ruleset": "ruleset.yaml",
   "files": [

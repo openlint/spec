@@ -2,6 +2,7 @@
   "for": [
     "/req/parser-options/duplicate-keys"
   ],
+  "class": "linter-core",
   "purpose": "With `duplicateKeys: warn`, a duplicate key is reported as a warning.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/or"
   ],
+  "class": "linter-core",
   "purpose": "`or` fails unless at least one of `properties` is present.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

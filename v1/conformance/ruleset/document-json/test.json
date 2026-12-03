@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/document"
   ],
+  "class": "ruleset-core",
   "purpose": "A JSON text whose root is an object is valid.",
   "ruleset": "ruleset.json",
   "expect": {

@@ -2,6 +2,7 @@
   "for": [
     "/req/result/code"
   ],
+  "class": "linter-core",
   "purpose": "The `code` of a result is the rule name.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/extends/mode-recommended"
   ],
+  "class": "linter-core",
   "purpose": "Without a mode, only the rule that is recommended runs.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/given/resolved"
   ],
+  "class": "linter-core",
   "purpose": "With `resolved: false`, `given` sees the `$ref` object, which has no `type`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

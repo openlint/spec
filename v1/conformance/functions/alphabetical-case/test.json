@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/alphabetical"
   ],
+  "class": "linter-core",
   "purpose": "Strings are compared with `localeCompare`, so `a` comes before `B` and `B` after `a`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

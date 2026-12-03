@@ -2,6 +2,7 @@
   "for": [
     "/req/overrides/pointer-scope"
   ],
+  "class": "linter-core",
   "purpose": "A pointer-scoped override silences the rule under its pointer only.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

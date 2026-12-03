@@ -2,6 +2,7 @@
   "for": [
     "/req/resolution/local"
   ],
+  "class": "linter-core",
   "purpose": "A `$ref` to a pointer in the same document is replaced by the referenced schema, whose `type` the rule then sees.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

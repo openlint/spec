@@ -100,7 +100,7 @@ def write_versions_index(versions: list[Version]) -> Path:
   <table class="links">
     <tr><th>JSON Schema</th><td><a href="{n}/ruleset.schema.json">/{n}/ruleset.schema.json</a>{schema_note}</td></tr>
     <tr><th>Registry</th><td><a href="{n}/requirements.json">/{n}/requirements.json</a><br><span class="muted">Requirements, classes, and tests as JSON, described by <a href="{n}/registry.schema.json">registry.schema.json</a>.</span></td></tr>
-    <tr><th>Conformance tests</th><td><a href="{n}/conformance/">/{n}/conformance/</a><br><span class="muted">One directory per test, with its fixtures.</span></td></tr>
+    <tr><th>Conformance tests</th><td><a href="{n}/conformance/">/{n}/conformance/</a><br><span class="muted">One directory per test, with its fixtures. Each <code>test.json</code> is described by <a href="{n}/conformance/test.schema.json">test.schema.json</a>.</span></td></tr>
   </table>
 </li>"""
 

@@ -2,6 +2,7 @@
   "for": [
     "/req/shorthands/true"
   ],
+  "class": "linter-core",
   "purpose": "A rule disabled with `false` in one ruleset and re-enabled with `true` in the next keeps the severity it was defined with.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

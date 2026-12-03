@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/defined"
   ],
+  "class": "linter-core",
   "purpose": "`defined` fails on an absent property and passes on a present one.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

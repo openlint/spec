@@ -2,6 +2,7 @@
   "for": [
     "/req/severity/off"
   ],
+  "class": "linter-core",
   "purpose": "The same rule at `warn` produces the results that `off` suppresses.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

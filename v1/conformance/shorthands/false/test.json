@@ -3,6 +3,7 @@
     "/req/shorthands/false",
     "/req/severity/off"
   ],
+  "class": "linter-core",
   "purpose": "`false` disables an enabled rule.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

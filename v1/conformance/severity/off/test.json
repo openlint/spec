@@ -2,6 +2,7 @@
   "for": [
     "/req/severity/off"
   ],
+  "class": "linter-core",
   "purpose": "A rule with `severity: off` produces no results although it would fail.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

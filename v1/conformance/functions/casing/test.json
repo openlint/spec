@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/casing"
   ],
+  "class": "linter-core",
   "purpose": "`casing` with `type: kebab` fails on a camel-case string.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

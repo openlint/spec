@@ -2,6 +2,7 @@
   "for": [
     "/req/result/range"
   ],
+  "class": "linter-core",
   "purpose": "A character before the value that needs two UTF-16 code units counts as two, and the end is just after the value.",
   "ruleset": "ruleset.yaml",
   "document": "document.json",

@@ -2,6 +2,7 @@
   "for": [
     "/req/then/function-options-valid"
   ],
+  "class": "ruleset-core",
   "purpose": "`truthy` with options is invalid, because it takes none.",
   "ruleset": "ruleset.yaml",
   "expect": {

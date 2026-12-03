@@ -2,6 +2,7 @@
   "for": [
     "/req/aliases/no-cycle"
   ],
+  "class": "ruleset-core",
   "purpose": "An alias defined through another alias, without a cycle, is valid.",
   "ruleset": "ruleset.yaml",
   "expect": {

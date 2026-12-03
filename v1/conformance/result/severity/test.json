@@ -2,6 +2,7 @@
   "for": [
     "/req/result/severity"
   ],
+  "class": "linter-core",
   "purpose": "A rule with `severity: hint` reports `severity: 3`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

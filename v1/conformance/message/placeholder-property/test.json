@@ -2,6 +2,7 @@
   "for": [
     "/req/message/placeholders"
   ],
+  "class": "linter-core",
   "purpose": "`{{property}}` resolves to the key of the offending value.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/extends/unresolvable"
   ],
+  "class": "linter-core",
   "purpose": "A ruleset extending a file that does not exist is rejected.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

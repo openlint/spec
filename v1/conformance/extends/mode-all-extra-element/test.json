@@ -2,6 +2,7 @@
   "for": [
     "/req/extends/extra-elements"
   ],
+  "class": "linter-core",
   "purpose": "With `[./base.yaml, all, extra]`, the mode `all` applies and the extra element is ignored.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/resolution/unresolvable"
   ],
+  "class": "linter-core",
   "purpose": "A `$ref` to a file that does not exist is reported as `invalid-ref` at severity `error`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

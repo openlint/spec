@@ -2,6 +2,7 @@
   "for": [
     "/req/custom-functions/no-problems"
   ],
+  "class": "linter-custom-functions",
   "purpose": "A function that returns nothing reports no problems, while one that returns a problem does.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

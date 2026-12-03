@@ -2,6 +2,7 @@
   "for": [
     "/req/custom-functions/javascript-load"
   ],
+  "class": "linter-custom-functions-javascript",
   "purpose": "With `functionsDir`, the function is loaded from that directory.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

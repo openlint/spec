@@ -2,6 +2,7 @@
   "for": [
     "/req/message/default"
   ],
+  "class": "linter-core",
   "purpose": "Without `message`, the result carries the rule's description.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

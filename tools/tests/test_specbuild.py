@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -23,6 +24,14 @@ from specbuild.schema_tables import schema_table, type_cell
 from specbuild.versions import parse_version
 
 SRC = Path("src")
+TEST_SCHEMA = Path(__file__).resolve().parents[2] / "v1/conformance/test.schema.json"
+
+
+def conformance_dir(root: Path) -> Path:
+    conf = root / "conformance"
+    conf.mkdir(parents=True, exist_ok=True)
+    shutil.copy(TEST_SCHEMA, conf / "test.schema.json")
+    return conf
 
 
 def requirement(rid: str, body: str, status: str = "", kind: str = "req", klass: str = "linter-core", line: int = 1) -> Requirement:
@@ -52,20 +61,45 @@ class Fixtures(unittest.TestCase):
     def test_load_tests_reads_ids_and_reports_problems(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            conformance_dir(root)
             good = root / "conformance/given/present"
             good.mkdir(parents=True)
             (good / "ruleset.yaml").write_text("rules: {}\n")
-            (good / "test.json").write_text(json.dumps({"for": "/req/given/evaluate", "purpose": "Runs.", "expect": {"ruleset": "valid"}}))
+            (good / "test.json").write_text(json.dumps({"for": ["/req/given/evaluate"], "class": "linter-core", "purpose": "Runs.", "expect": {"ruleset": "valid"}}))
             bad = root / "conformance/given/broken"
             bad.mkdir()
-            (bad / "test.json").write_text(json.dumps({"for": ["/req/x/y"], "purpose": "", "ruleset": "../../x.yaml", "expect": {"nope": 1}}))
+            (bad / "test.json").write_text(json.dumps({"for": ["/req/x/y"], "class": "linter-core", "purpose": "", "ruleset": "../../x.yaml", "expect": {"ruleset": "valid"}}))
             tests, errors = read_tests(root)
             self.assertEqual([t.id for t in tests], ["/conf/given/broken", "/conf/given/present"])
             self.assertEqual(tests[1].covers, ["/req/given/evaluate"])
             joined = "\n".join(errors)
             self.assertIn("'purpose' is missing", joined)
             self.assertIn("relative path inside the test directory", joined)
-            self.assertIn("'expect' keys must be among", joined)
+            self.assertEqual(tests[1].klass, "linter-core")
+
+    def test_the_schema_rejects_a_missing_class_and_unknown_keys(self):
+        valid = {"for": ["/req/given/evaluate"], "class": "linter-core", "purpose": "Runs.", "expect": {"ruleset": "valid"}}
+        cases = {
+            "missing 'class'": {k: v for k, v in valid.items() if k != "class"},
+            "unexpected property 'extra'": {**valid, "extra": 1},
+            "unexpected property 'nope'": {**valid, "expect": {"nope": 1}},
+            "expected array": {**valid, "for": "/req/given/evaluate"},
+            "expected True": {**valid, "expect": {"rejected": 1}},
+            "expected integer, got bool": {**valid, "expect": {"results": [{"severity": True}]}},
+        }
+        for expected, data in [("", valid), *cases.items()]:
+            with tempfile.TemporaryDirectory() as tmp:
+                d = conformance_dir(Path(tmp)) / "given/one"
+                d.mkdir(parents=True)
+                (d / "ruleset.yaml").write_text("rules: {}\n")
+                (d / "test.json").write_text(json.dumps(data))
+                tests, errors = read_tests(Path(tmp))
+                if expected:
+                    self.assertIn(expected, "\n".join(errors))
+                    self.assertEqual(tests, [])
+                else:
+                    self.assertEqual(errors, [])
+                    self.assertEqual(len(tests), 1)
 
 
 class Escaping(unittest.TestCase):
@@ -176,6 +210,10 @@ Text Macro: VERSIONLABEL Working Draft 1.x
 Everything.
 </div>
 
+<div class=class id="/conf/linter-extra" data-target=linter>
+More.
+</div>
+
 # Linting # {#linting}
 
 ## Given ## {#given}
@@ -199,11 +237,11 @@ class Parsing(unittest.TestCase):
             (root / "formats.json").write_text("{}")
             (root / "ruleset.schema.json").write_text(json.dumps({"$id": "https://spec.openlint.org/v1/draft/ruleset.schema.json",
                                                                  "$defs": {"Format": {"enum": []}}}))
-            t = root / "conformance/given/evaluate"
+            t = conformance_dir(root) / "given/evaluate"
             t.mkdir(parents=True)
             (t / "ruleset.yaml").write_text("rules: {}\n")
             (t / "document.yaml").write_text("{}\n")
-            (t / "test.json").write_text(json.dumps({"for": ["/req/given/evaluate"], "purpose": "Runs.", "document": "document.yaml",
+            (t / "test.json").write_text(json.dumps({"for": ["/req/given/evaluate"], "class": "linter-core", "purpose": "Runs.", "document": "document.yaml",
                                                      "expect": {"results": [{"code": "r"}]}}))
             with self.assertRaises(SpecError) as caught:
                 parse_version("v1", root)
@@ -216,6 +254,24 @@ class Parsing(unittest.TestCase):
             self.assertEqual([r.id for r in v.requirements], ["/req/given/evaluate", "/req/given/quiet"])
             self.assertEqual(v.tests[0].klass, "linter-core")
             self.assertIn('<em class="rfc2119">MUST</em>', v.expanded)
+            test_json = json.loads((t / "test.json").read_text())
+            for wrong, expected in (("linter-extra", "class is 'linter-extra', but its requirements belong to 'linter-core'"),
+                                    ("no-such-class", "class 'no-such-class' is not a declared class")):
+                (t / "test.json").write_text(json.dumps({**test_json, "class": wrong}))
+                with self.assertRaises(SpecError) as caught:
+                    parse_version("v1", root)
+                self.assertIn(expected, str(caught.exception))
+            (root / "index.bs").write_text(MINIMAL_BS.replace('id="/req/given/evaluate" data-class=linter-core', 'id="/req/given/evaluate" data-class=undeclared'))
+            (t / "test.json").write_text(json.dumps({**test_json, "class": "undeclared"}))
+            with self.assertRaises(SpecError) as caught:
+                parse_version("v1", root)
+            self.assertIn("class 'undeclared' is not a declared class", str(caught.exception))
+
+    def test_the_test_schema_lives_with_the_tests(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "conformance").mkdir()
+            _, errors = read_tests(Path(tmp))
+            self.assertIn("conformance/test.schema.json: file missing", "\n".join(errors))
 
 
 if __name__ == "__main__":

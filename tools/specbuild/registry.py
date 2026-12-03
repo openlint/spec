@@ -46,14 +46,14 @@ def registry(version: Version) -> dict:
 def validate(schema: dict, data, path: str = "$") -> list[str]:
     """Check data against the subset of JSON Schema the registry schema uses."""
     errors: list[str] = []
-    if "const" in schema and data != schema["const"]:
+    if "const" in schema and (data != schema["const"] or type(data) is not type(schema["const"])):
         errors.append(f"{path}: expected {schema['const']!r}")
     if "enum" in schema and data not in schema["enum"]:
         errors.append(f"{path}: {data!r} is not one of {schema['enum']}")
     if "type" in schema:
         types = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
         py = {"object": dict, "array": list, "string": str, "null": type(None), "boolean": bool, "number": (int, float), "integer": int}
-        if not any(isinstance(data, py[t]) for t in types):
+        if isinstance(data, bool) and "boolean" not in types or not any(isinstance(data, py[t]) for t in types):
             errors.append(f"{path}: expected {' or '.join(types)}, got {type(data).__name__}")
             return errors
     if isinstance(data, str) and "pattern" in schema and not re.search(schema["pattern"], data):

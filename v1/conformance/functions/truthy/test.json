@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/truthy"
   ],
+  "class": "linter-core",
   "purpose": "`truthy` fails on `false`, `\"\"`, `0`, and `null`, and passes on an empty array, an empty object, and a string.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

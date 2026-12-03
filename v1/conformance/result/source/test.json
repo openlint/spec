@@ -2,6 +2,7 @@
   "for": [
     "/req/result/source"
   ],
+  "class": "linter-core",
   "purpose": "A result for a document read from a file carries that file's path in `source`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/casing"
   ],
+  "class": "linter-core",
   "purpose": "Each case accepts a value written in it and rejects one written in another case.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

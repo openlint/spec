@@ -2,6 +2,7 @@
   "for": [
     "/req/given/alias-defined"
   ],
+  "class": "ruleset-core",
   "purpose": "A rule that redefines an inherited rule with an alias both rulesets declare is valid.",
   "ruleset": "ruleset.yaml",
   "files": [

@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/single-document"
   ],
+  "class": "ruleset-core",
   "purpose": "A YAML stream with two documents is invalid.",
   "ruleset": "ruleset.yaml",
   "expect": {

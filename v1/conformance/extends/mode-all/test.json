@@ -2,6 +2,7 @@
   "for": [
     "/req/extends/mode-all"
   ],
+  "class": "linter-core",
   "purpose": "With mode `all`, both rules run.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/length"
   ],
+  "class": "linter-core",
   "purpose": "`length` with `min: 2` fails on an object with one property and a string of one character, and passes on an object with two.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

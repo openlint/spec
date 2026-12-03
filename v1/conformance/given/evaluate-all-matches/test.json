@@ -2,6 +2,7 @@
   "for": [
     "/req/given/evaluate"
   ],
+  "class": "linter-core",
   "purpose": "Two operations without `summary` produce one result each.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

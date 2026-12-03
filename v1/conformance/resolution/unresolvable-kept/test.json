@@ -2,6 +2,7 @@
   "for": [
     "/req/resolution/unresolvable"
   ],
+  "class": "linter-core",
   "purpose": "After a `$ref` fails to resolve, a rule still sees the reference object.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",
