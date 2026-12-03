@@ -2,6 +2,7 @@
   "for": [
     "/req/custom-functions/javascript-promise"
   ],
+  "class": "linter-custom-functions-javascript",
   "purpose": "A function that returns a promise is awaited, and the problems it resolves to are reported.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

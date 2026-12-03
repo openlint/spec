@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/schema"
   ],
+  "class": "linter-core",
   "purpose": "A `$ref` inside the option resolves against the option's own `$defs`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

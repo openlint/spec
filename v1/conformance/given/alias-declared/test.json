@@ -2,6 +2,7 @@
   "for": [
     "/req/given/alias-defined"
   ],
+  "class": "ruleset-core",
   "purpose": "A rule referencing an alias the ruleset declares is valid.",
   "ruleset": "ruleset.yaml",
   "expect": {

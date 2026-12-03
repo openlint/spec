@@ -2,6 +2,7 @@
   "for": [
     "/req/then/field"
   ],
+  "class": "linter-core",
   "purpose": "A `field` that is a path of property names reaches a nested value.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

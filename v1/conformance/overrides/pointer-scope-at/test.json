@@ -2,6 +2,7 @@
   "for": [
     "/req/overrides/pointer-scope"
   ],
+  "class": "linter-core",
   "purpose": "A pointer that names the result's own location silences it.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

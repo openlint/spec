@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "A rule with `severity: 3` is valid.",
   "ruleset": "ruleset.yaml",
   "expect": {

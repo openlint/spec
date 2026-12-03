@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "`given` as a single path expression and as an array of them are both valid.",
   "ruleset": "ruleset.yaml",
   "expect": {

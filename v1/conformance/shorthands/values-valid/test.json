@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "Every severity name and both booleans are valid in the shorthand position.",
   "ruleset": "ruleset.yaml",
   "files": [

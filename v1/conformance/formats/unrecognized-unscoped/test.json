@@ -3,6 +3,7 @@
     "/req/formats/unrecognized-document",
     "/req/formats/ruleset-default"
   ],
+  "class": "linter-core",
   "purpose": "A document with none of the ruleset's formats gets the warning, the ruleset's own rule does not run, and an unscoped rule from an extended ruleset does.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/overrides/extends"
   ],
+  "class": "linter-core",
   "purpose": "An override's `extends` adds rules for the documents it matches.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

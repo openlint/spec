@@ -3,6 +3,7 @@
     "/req/linter/reject-invalid",
     "/req/linter/accept-valid"
   ],
+  "class": "linter-core",
   "purpose": "A valid ruleset is loaded and linting produces its results.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/linter/reject-invalid"
   ],
+  "class": "linter-core",
   "purpose": "Given an invalid ruleset, the linter rejects it and produces no results.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

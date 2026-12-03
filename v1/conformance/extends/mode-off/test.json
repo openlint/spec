@@ -2,6 +2,7 @@
   "for": [
     "/req/extends/mode-off"
   ],
+  "class": "linter-core",
   "purpose": "With mode `off`, no inherited rule runs until it is enabled by name.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

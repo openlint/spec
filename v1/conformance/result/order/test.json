@@ -2,6 +2,7 @@
   "for": [
     "/req/result/order"
   ],
+  "class": "linter-core",
   "purpose": "Results come in order of position, and by code at the same position, whatever the order of the rules.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

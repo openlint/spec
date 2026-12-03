@@ -2,6 +2,7 @@
   "for": [
     "/req/message/placeholders"
   ],
+  "class": "linter-core",
   "purpose": "`{{description}}` resolves to the rule's description.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

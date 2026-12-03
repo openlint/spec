@@ -2,6 +2,7 @@
   "for": [
     "/req/given/alias-expansion"
   ],
+  "class": "linter-core",
   "purpose": "`#Info.description` is evaluated as `$..info.description`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/extends/load"
   ],
+  "class": "linter-core",
   "purpose": "A rule defined only in the extended ruleset is available to the extending one by name.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

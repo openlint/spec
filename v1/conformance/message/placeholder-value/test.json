@@ -2,6 +2,7 @@
   "for": [
     "/req/message/placeholders"
   ],
+  "class": "linter-core",
   "purpose": "`{{value}}` is the offending value; a string is substituted as it is.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

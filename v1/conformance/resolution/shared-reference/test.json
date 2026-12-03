@@ -2,6 +2,7 @@
   "for": [
     "/req/result/reference-target"
   ],
+  "class": "linter-core",
   "purpose": "A schema referenced from two operations fails a rule once, at the place where the schema is written.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

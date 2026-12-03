@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/input-types"
   ],
+  "class": "linter-core",
   "purpose": "`pattern` passes on a number and on an absent value, and fails only on the string that does not match; `xor` passes on a string.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

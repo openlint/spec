@@ -2,6 +2,7 @@
   "for": [
     "/req/formats/identifiers"
   ],
+  "class": "linter-core",
   "purpose": "`asyncapi: \"2.6\"` without a patch number is not `aas2`, while `2.6.0` is.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

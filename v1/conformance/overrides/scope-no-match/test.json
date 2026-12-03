@@ -2,6 +2,7 @@
   "for": [
     "/req/overrides/scope"
   ],
+  "class": "linter-core",
   "purpose": "A document outside the override's globs keeps the base severity.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

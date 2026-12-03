@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/xor"
   ],
+  "class": "linter-core",
   "purpose": "`xor` fails unless exactly one of `properties` is present.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

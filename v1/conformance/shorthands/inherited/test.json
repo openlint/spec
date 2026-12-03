@@ -2,6 +2,7 @@
   "for": [
     "/req/shorthands/inherited-only"
   ],
+  "class": "ruleset-core",
   "purpose": "A shorthand for a rule inherited through `extends` is valid.",
   "ruleset": "ruleset.yaml",
   "files": [

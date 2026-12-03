@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/undefined"
   ],
+  "class": "linter-core",
   "purpose": "`undefined` fails on a present property and passes on an absent one.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

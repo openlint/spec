@@ -2,6 +2,7 @@
   "for": [
     "/req/message/override"
   ],
+  "class": "linter-core",
   "purpose": "A rule's `message` replaces the reported message.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

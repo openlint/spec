@@ -2,6 +2,7 @@
   "for": [
     "/req/result/severity"
   ],
+  "class": "linter-core",
   "purpose": "A rule inherited at `warn` and raised to `error` reports with the severity of `error`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

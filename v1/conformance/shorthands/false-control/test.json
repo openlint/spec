@@ -3,6 +3,7 @@
     "/req/shorthands/false",
     "/req/severity/off"
   ],
+  "class": "linter-core",
   "purpose": "Without the `false` shorthand, the inherited rule runs.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

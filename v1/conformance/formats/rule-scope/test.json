@@ -2,6 +2,7 @@
   "for": [
     "/req/formats/rule-scope"
   ],
+  "class": "linter-core",
   "purpose": "Of two rules scoped to different formats, only the one whose format the document has runs.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

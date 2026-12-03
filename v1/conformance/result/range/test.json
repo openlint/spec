@@ -2,6 +2,7 @@
   "for": [
     "/req/result/range"
   ],
+  "class": "linter-core",
   "purpose": "A result about the root value starts at line 0, character 0.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

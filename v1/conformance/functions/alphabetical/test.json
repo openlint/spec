@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/alphabetical"
   ],
+  "class": "linter-core",
   "purpose": "`alphabetical` fails on an unsorted array and passes on a sorted one.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

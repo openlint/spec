@@ -2,6 +2,7 @@
   "for": [
     "/req/then/field"
   ],
+  "class": "linter-core",
   "purpose": "With `field` naming a property the node lacks, the function sees no value, so `defined` fails.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

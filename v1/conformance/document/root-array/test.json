@@ -2,6 +2,7 @@
   "for": [
     "/req/document/any-root"
   ],
+  "class": "linter-core",
   "purpose": "A document whose root is an array is linted, and `$` selects the array.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

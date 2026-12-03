@@ -2,6 +2,7 @@
   "for": [
     "/req/aliases/scoped"
   ],
+  "class": "linter-core",
   "purpose": "On an OpenAPI 2 document, the scoped alias uses the `oas2` target.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

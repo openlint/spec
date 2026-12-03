@@ -40,7 +40,8 @@ mechanically:
     invalid, no results, or rejected
   * an example block that names a fixture (data-fixture) is identical to it
   * fixture names stay inside their test directory and are plain files; a
-    test.json has the field types the registry schema describes
+    test.json matches the draft's conformance/test.schema.json, and its class
+    is the class of the requirements it covers
   * an include names a file next to the draft or one the build generates
   * formats.json and the schema's Format enum list the same identifiers
   * emphasis is written *text*, not _text_, and a discussion is always linked

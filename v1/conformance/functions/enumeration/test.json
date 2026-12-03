@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/enumeration"
   ],
+  "class": "linter-core",
   "purpose": "`enumeration` fails on a value outside `values`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

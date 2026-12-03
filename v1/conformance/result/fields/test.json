@@ -2,6 +2,7 @@
   "for": [
     "/req/result/fields"
   ],
+  "class": "linter-core",
   "purpose": "Every result has the five required fields.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

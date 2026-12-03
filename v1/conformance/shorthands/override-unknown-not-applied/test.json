@@ -3,6 +3,7 @@
     "/req/overrides/reject-unknown-shorthand",
     "/req/overrides/checked-when-applied"
   ],
+  "class": "linter-core",
   "purpose": "A shorthand for an unknown rule in an override that applies to no document being linted does not stop the ruleset from loading.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "An invocation whose `functionOptions` is a string is invalid.",
   "ruleset": "ruleset.yaml",
   "expect": {

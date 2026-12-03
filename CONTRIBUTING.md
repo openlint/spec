@@ -8,7 +8,7 @@ This guide is for anyone who edits the OpenLint ruleset specification. It covers
 
 | Path                                                                      | What                                                                                                                                                                                                                                            |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `v1/`                                                                     | The working draft of 1.x: `index.bs`, `ruleset.schema.json`, the format identifiers and their detection conditions in `formats.json`, the conformance tests, and the boilerplate includes.                                                      |
+| `v1/`                                                                     | The working draft of 1.x: `index.bs`, `ruleset.schema.json`, the format identifiers and their detection conditions in `formats.json`, the conformance tests with the schema of their format, and the boilerplate includes.                      |
 | `releases/<version>/`                                                     | A release: a snapshot of a draft, never edited again. There is none yet.                                                                                                                                                                        |
 | `assets/`                                                                 | The logo, used by every published page.                                                                                                                                                                                                         |
 | `schema/registry.schema.json`                                             | The schema of `requirements.json`, the list of classes, requirements, and tests that the build publishes next to each version.                                                                                                                  |
@@ -205,13 +205,14 @@ The schema always matches the specification. A change to the schema and the matc
 
 ### Tests as data
 
-Every requirement has tests, and every test is data. The build renders Appendix B, and the test list in each requirement block, from the same files that `tools/conformance.py` runs.
+Every requirement has tests, and every test is data. The build renders Appendix B, and the test list in each requirement block, from the same files that `tools/conformance.py` runs. `conformance/test.schema.json` in the draft's folder describes the format of `test.json`, and the build validates every test against it. A release copies it with the tests, so each version keeps the format its tests were written in.
 
 A test is a directory, `conformance/<topic>/<name>/` in the draft's folder, and its identifier is `/conf/<topic>/<name>`. Its topic is the ruleset key or linting step the test exercises, which can differ from its requirements' topic: most tests of `/req/ruleset/schema` are filed under the key they check. The directory holds `test.json` and the fixtures. A test for a ruleset requirement expects the ruleset to be valid or invalid:
 
 ```json
 {
   "for": ["/req/given/alias-defined"],
+  "class": "ruleset-core",
   "purpose": "A rule referencing an alias the ruleset does not declare is invalid.",
   "ruleset": "ruleset.yaml",
   "expect": { "ruleset": "invalid" }
@@ -223,6 +224,7 @@ A test for a linter requirement expects results, or expects the linter to reject
 ```json
 {
   "for": ["/req/result/severity"],
+  "class": "linter-core",
   "purpose": "A rule with `severity: hint` reports `severity: 3`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",
@@ -233,6 +235,7 @@ A test for a linter requirement expects results, or expects the linter to reject
 | Field      | Meaning                                                                                                                                                        |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `for`      | The requirements the test covers. They all belong to one class.                                                                                                |
+| `class`    | The conformance class of the requirements in `for`. The build checks it.                                                                                       |
 | `purpose`  | One sentence that says what conforms.                                                                                                                          |
 | `ruleset`  | The ruleset fixture. The default is `ruleset.yaml`.                                                                                                            |
 | `document` | The document fixture, for a linter test. A ruleset test has none, and the runner lints an empty document.                                                      |

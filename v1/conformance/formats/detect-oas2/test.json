@@ -2,6 +2,7 @@
   "for": [
     "/req/formats/identifiers"
   ],
+  "class": "linter-core",
   "purpose": "A document with `swagger: \"2.0\"` is `oas2` and not `oas3`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

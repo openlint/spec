@@ -2,6 +2,7 @@
   "for": [
     "/req/then/field"
   ],
+  "class": "linter-core",
   "purpose": "A `field` that is a JSONPath expression applies the function to every value it selects.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

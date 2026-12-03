@@ -3,6 +3,7 @@
     "/req/rules/redefinition-merge",
     "/req/severity/default"
   ],
+  "class": "linter-core",
   "purpose": "A redefinition that sets only `given` and `then` keeps the inherited rule's `severity` and `message`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

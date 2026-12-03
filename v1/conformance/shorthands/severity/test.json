@@ -2,6 +2,7 @@
   "for": [
     "/req/shorthands/severity"
   ],
+  "class": "linter-core",
   "purpose": "A severity name enables the rule and sets its severity.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

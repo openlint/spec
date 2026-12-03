@@ -3,6 +3,7 @@
     "/req/rules/recommended",
     "/req/severity/off"
   ],
+  "class": "linter-core",
   "purpose": "A rule the ruleset defines with `recommended: false` does not run, while its other rules do.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/extends/order"
   ],
+  "class": "linter-core",
   "purpose": "The extending ruleset's definition of `r` wins over both extended rulesets.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

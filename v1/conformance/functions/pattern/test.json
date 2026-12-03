@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/pattern"
   ],
+  "class": "linter-core",
   "purpose": "`match` fails on a string that does not match, `notMatch` fails on one that does.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

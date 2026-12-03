@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/schema"
   ],
+  "class": "linter-core",
   "purpose": "With `allErrors: true`, a value that fails two keywords gets two problems.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

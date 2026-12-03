@@ -2,6 +2,7 @@
   "for": [
     "/req/custom-functions/missing"
   ],
+  "class": "linter-custom-functions",
   "purpose": "A ruleset naming a function whose file does not exist is rejected.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

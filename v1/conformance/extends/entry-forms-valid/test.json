@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "A string entry and tuples with each of the three modes are valid.",
   "ruleset": "ruleset.yaml",
   "files": [

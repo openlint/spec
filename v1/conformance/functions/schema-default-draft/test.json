@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/schema"
   ],
+  "class": "linter-core",
   "purpose": "Without `$schema` or `dialect`, the schema is read as draft 7: `prefixItems` is ignored, `required` is not.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",
