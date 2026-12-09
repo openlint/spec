@@ -31,52 +31,67 @@
     },
     "expect": {
       "type": "object",
-      "description": "What the linter does: the ruleset is valid or invalid, the linter rejects the ruleset, or it produces results.",
-      "minProperties": 1,
-      "additionalProperties": false,
-      "properties": {
-        "ruleset": { "enum": ["valid", "invalid"] },
-        "rejected": { "const": true },
-        "results": {
-          "type": "array",
-          "description": "The linter has to produce as many results as this lists. Each entry has to match one actual result on the fields it names. `${document}` stands for the absolute path of the document fixture.",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "code": { "type": "string" },
-              "message": { "type": "string" },
-              "path": { "type": "array", "items": { "type": ["string", "integer"] } },
-              "severity": { "type": "integer" },
-              "source": { "type": "string" },
-              "range": {
+      "description": "What the linter does, in one of three forms: the ruleset is valid or invalid, the linter rejects the ruleset, or it produces results.",
+      "oneOf": [
+        {
+          "description": "The ruleset is valid or invalid.",
+          "required": ["ruleset"],
+          "additionalProperties": false,
+          "properties": { "ruleset": { "enum": ["valid", "invalid"] } }
+        },
+        {
+          "description": "The linter rejects the ruleset.",
+          "required": ["rejected"],
+          "additionalProperties": false,
+          "properties": { "rejected": { "const": true } }
+        },
+        {
+          "description": "The linter produces results.",
+          "required": ["results"],
+          "additionalProperties": false,
+          "properties": {
+            "results": {
+              "type": "array",
+              "description": "The linter has to produce as many results as this lists. Each entry has to match one actual result on the fields it names. `${document}` stands for the absolute path of the document fixture.",
+              "items": {
                 "type": "object",
                 "additionalProperties": false,
                 "properties": {
-                  "start": {
+                  "code": { "type": "string" },
+                  "message": { "type": "string" },
+                  "path": { "type": "array", "items": { "type": ["string", "integer"] } },
+                  "severity": { "type": "integer" },
+                  "source": { "type": "string" },
+                  "range": {
                     "type": "object",
-                    "required": ["line", "character"],
                     "additionalProperties": false,
-                    "properties": { "line": { "type": "integer" }, "character": { "type": "integer" } }
+                    "properties": {
+                      "start": {
+                        "type": "object",
+                        "required": ["line", "character"],
+                        "additionalProperties": false,
+                        "properties": { "line": { "type": "integer" }, "character": { "type": "integer" } }
+                      },
+                      "end": {
+                        "type": "object",
+                        "required": ["line", "character"],
+                        "additionalProperties": false,
+                        "properties": { "line": { "type": "integer" }, "character": { "type": "integer" } }
+                      }
+                    }
                   },
-                  "end": {
-                    "type": "object",
-                    "required": ["line", "character"],
-                    "additionalProperties": false,
-                    "properties": { "line": { "type": "integer" }, "character": { "type": "integer" } }
+                  "has": {
+                    "type": "array",
+                    "description": "Fields that have to be present, whatever their value.",
+                    "items": { "type": "string" }
                   }
                 }
-              },
-              "has": {
-                "type": "array",
-                "description": "Fields that have to be present, whatever their value.",
-                "items": { "type": "string" }
               }
-            }
+            },
+            "ordered": { "const": true, "description": "The results have to come in the order listed." }
           }
-        },
-        "ordered": { "type": "boolean", "description": "The results have to come in the order listed." }
-      }
+        }
+      ]
     }
   }
 }

@@ -26,6 +26,7 @@ from specbuild.config import SpecError
 from specbuild.fixtures import fixture_path
 from specbuild.fixtures import load_tests as read_tests
 from specbuild.model import Requirement, Test, Version
+from specbuild.registry import unsupported, validate
 from specbuild.render import quote_markup, source_text
 from specbuild.scan import parse_attrs
 from specbuild.schema_tables import schema_table, type_cell
@@ -95,9 +96,15 @@ class Fixtures(unittest.TestCase):
             "expected integer, got bool": {**valid, "expect": {"results": [{"severity": True}]}},
             "$.for: expected at least 1 items, got 0": {**valid, "for": []},
             "$.purpose: ' ' does not match": {**valid, "purpose": " "},
-            "$.expect: expected at least 1 properties, got 0": {**valid, "expect": {}},
+            "$.expect: matches none of the 3 alternatives in oneOf": {**valid, "expect": {}},
+            "$.expect: unexpected property 'results'": {**valid, "expect": {"ruleset": "valid", "results": []}},
+            "$.expect: unexpected property 'rejected'": {**valid, "expect": {"rejected": True, "results": []}},
+            "$.expect: missing 'results'": {**valid, "expect": {"ordered": True}},
+            "$.expect.ordered: expected True": {**valid, "expect": {"results": [], "ordered": False}},
+            "$.expect.results[2]: unexpected property 'nope'": {**valid, "expect": {"results": [{"severity": True}, {"severity": True}, {"nope": 1}]}},
         }
-        for expected, data in [("", valid), *cases.items()]:
+        forms = [{**valid, "expect": e} for e in ({"ruleset": "invalid"}, {"rejected": True}, {"results": []}, {"results": [{"code": "r"}], "ordered": True})]
+        for expected, data in [*(("", form) for form in forms), *cases.items()]:
             with tempfile.TemporaryDirectory() as tmp:
                 d = conformance_dir(Path(tmp)) / "given/one"
                 d.mkdir(parents=True)
@@ -110,6 +117,36 @@ class Fixtures(unittest.TestCase):
                 else:
                     self.assertEqual(errors, [])
                     self.assertEqual(len(tests), 1)
+
+
+class Validator(unittest.TestCase):
+    def test_one_of_takes_exactly_one_alternative(self):
+        schema = {"oneOf": [{"type": "integer"}, {"type": "number"}, {"type": "string", "pattern": "^a"}]}
+        self.assertEqual(validate(schema, 1.5), [])
+        self.assertEqual(validate(schema, "ab"), [])
+        self.assertEqual(validate(schema, 1), ["$: matches 2 of the alternatives in oneOf; it has to match exactly one"])
+        none = "$: matches none of the {} alternatives in oneOf. The closest report:"
+        self.assertEqual(validate(schema, "b"), [none.format(3), "$: expected integer, got str", "$: expected number, got str", "$: 'b' does not match ^a"])
+        self.assertEqual(validate({"oneOf": [{"required": ["a", "b"]}, {"required": ["c"]}]}, {}), [none.format(2), "$: missing 'c'"])
+        deep = {"oneOf": [{"required": ["a"]}, {"properties": {"b": {"type": "array", "items": {"type": "integer"}}}}]}
+        self.assertEqual(validate(deep, {"b": ["x", "y"]}), [none.format(2), "$.b[0]: expected integer, got str", "$.b[1]: expected integer, got str"])
+
+
+    def test_a_schema_the_validator_cannot_check_is_refused(self):
+        self.assertEqual(unsupported(json.loads(TEST_SCHEMA.read_text(encoding="utf-8"))), [])
+        self.assertEqual(unsupported(json.loads((TEST_SCHEMA.parents[2] / "schema/registry.schema.json").read_text(encoding="utf-8"))), [])
+        schema = {"type": ["object", "date"], "minProperties": 1, "additionalProperties": {"type": "string"},
+                  "properties": {"a": {"type": "array", "uniqueItems": True, "items": {"minLength": 1}}},
+                  "oneOf": [{"description": "Fine."}, True]}
+        know = "the build's validator does not know"
+        self.assertEqual(unsupported(schema), [
+            f"#: {know} 'minProperties'",
+            f"#: {know} the type 'date'",
+            "#: the build's validator takes only true or false for 'additionalProperties'",
+            f"#/properties/a: {know} 'uniqueItems'",
+            f"#/properties/a/items: {know} 'minLength'",
+            "#/oneOf/1: the build's validator takes only an object as a schema",
+        ])
 
 
 class Escaping(unittest.TestCase):
@@ -301,6 +338,14 @@ class Parsing(unittest.TestCase):
             (Path(tmp) / "conformance").mkdir()
             _, errors = read_tests(Path(tmp))
             self.assertIn("conformance/test.schema.json: file missing", "\n".join(errors))
+            for broken, expected in (("{", r"conformance/test\.schema\.json: .*line 1 column 2"), ("[]", r"conformance/test\.schema\.json: #: the build's validator takes only an object as a schema"),
+                                     ('{"properties": {"expect": {"minProperties": 1}}}', r"conformance/test\.schema\.json: #/properties/expect: the build's validator does not know 'minProperties'")):
+                (Path(tmp) / "conformance/test.schema.json").write_text(broken)
+                tests, errors = read_tests(Path(tmp))
+                self.assertEqual(tests, [])
+                self.assertRegex("\n".join(errors), expected)
+            (Path(tmp) / "conformance/test.schema.json").write_text("{")
+            self.assertEqual(check_schema_id("v1", Path(tmp)), [])
 
 
 if __name__ == "__main__":

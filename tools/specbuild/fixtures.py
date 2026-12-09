@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .config import rel_path
 from .model import Test
-from .registry import validate
+from .registry import unsupported, validate
 from .scan import MENTION, TEST_ID
 
 
@@ -30,7 +30,12 @@ def load_tests(source_dir: Path) -> tuple[list[Test], list[str]]:
     schema_file = conf_dir / "test.schema.json"
     if not schema_file.is_file():
         return tests, [f"{rel_path(source_dir, 'conformance/test.schema.json')}: file missing"]
-    test_schema = json.loads(schema_file.read_text(encoding="utf-8"))
+    try:
+        test_schema = json.loads(schema_file.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        return tests, [f"{rel_path(source_dir, 'conformance/test.schema.json')}: {e}"]
+    if unsupported(test_schema):
+        return tests, [f"{rel_path(source_dir, 'conformance/test.schema.json')}: {problem}" for problem in unsupported(test_schema)]
     for spec_file in sorted(conf_dir.glob("*/*/test.json")):
         test_dir = spec_file.parent
         tid = f"/conf/{test_dir.parent.name}/{test_dir.name}"
