@@ -47,12 +47,8 @@ def load_tests(source_dir: Path) -> tuple[list[Test], list[str]]:
             errors.extend(f"{loc}: {e}" for e in schema_errors)
             continue
         covers = data["for"]
-        if not covers:
-            errors.append(f"{loc}: 'for' must name at least one requirement")
         purpose = data["purpose"].strip()
-        if not purpose:
-            errors.append(f"{loc}: 'purpose' is missing")
-        elif MENTION.search(purpose):
+        if MENTION.search(purpose):
             errors.append(f"{loc}: the purpose names an implementation; tests state what conforms")
         ruleset = data.get("ruleset", "ruleset.yaml")
         document = data.get("document")
@@ -71,8 +67,6 @@ def load_tests(source_dir: Path) -> tuple[list[Test], list[str]]:
             if path.is_symlink():
                 errors.append(f"{loc}: {path.relative_to(test_dir)} is a symbolic link; fixtures are plain files")
         expect = data["expect"]
-        if not expect:
-            errors.append(f"{loc}: 'expect' is missing")
         tests.append(Test(id=tid, covers=covers, purpose=purpose, ruleset=ruleset, document=document,
                           files=files, expect=expect, dir=test_dir, klass=data["class"]))
     return tests, errors

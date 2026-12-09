@@ -13,7 +13,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import conformance
 import release
-from specbuild.checks import check_discussion_links, check_issues_index, check_underscore_emphasis, compare_drafts
+from specbuild.checks import (
+    VERSIONED_SCHEMAS,
+    check_discussion_links,
+    check_issues_index,
+    check_schema_id,
+    check_underscore_emphasis,
+    compare_drafts,
+    with_id,
+)
 from specbuild.config import SpecError
 from specbuild.fixtures import fixture_path
 from specbuild.fixtures import load_tests as read_tests
@@ -68,12 +76,11 @@ class Fixtures(unittest.TestCase):
             (good / "test.json").write_text(json.dumps({"for": ["/req/given/evaluate"], "class": "linter-core", "purpose": "Runs.", "expect": {"ruleset": "valid"}}))
             bad = root / "conformance/given/broken"
             bad.mkdir()
-            (bad / "test.json").write_text(json.dumps({"for": ["/req/x/y"], "class": "linter-core", "purpose": "", "ruleset": "../../x.yaml", "expect": {"ruleset": "valid"}}))
+            (bad / "test.json").write_text(json.dumps({"for": ["/req/x/y"], "class": "linter-core", "purpose": "Runs.", "ruleset": "../../x.yaml", "expect": {"ruleset": "valid"}}))
             tests, errors = read_tests(root)
             self.assertEqual([t.id for t in tests], ["/conf/given/broken", "/conf/given/present"])
             self.assertEqual(tests[1].covers, ["/req/given/evaluate"])
             joined = "\n".join(errors)
-            self.assertIn("'purpose' is missing", joined)
             self.assertIn("relative path inside the test directory", joined)
             self.assertEqual(tests[1].klass, "linter-core")
 
@@ -86,6 +93,9 @@ class Fixtures(unittest.TestCase):
             "expected array": {**valid, "for": "/req/given/evaluate"},
             "expected True": {**valid, "expect": {"rejected": 1}},
             "expected integer, got bool": {**valid, "expect": {"results": [{"severity": True}]}},
+            "$.for: expected at least 1 items, got 0": {**valid, "for": []},
+            "$.purpose: ' ' does not match": {**valid, "purpose": " "},
+            "$.expect: expected at least 1 properties, got 0": {**valid, "expect": {}},
         }
         for expected, data in [("", valid), *cases.items()]:
             with tempfile.TemporaryDirectory() as tmp:
@@ -199,6 +209,13 @@ class Release(unittest.TestCase):
         self.assertEqual(edited, "<pre class='metadata'>\nTitle: U\nDate: 2026-01-01\n</pre>\nbody\n")
 
 
+    def test_a_release_gives_each_schema_its_own_id(self):
+        for path in VERSIONED_SCHEMAS:
+            text = (TEST_SCHEMA.parents[1] / path).read_text(encoding="utf-8")
+            url = f"https://spec.openlint.org/1.0.0/{path}"
+            self.assertEqual(json.loads(with_id(text, url)), {**json.loads(text), "$id": url}, path)
+
+
 MINIMAL_BS = """<pre class='metadata'>
 Title: Tiny
 Text Macro: VERSIONLABEL Working Draft 1.x
@@ -266,6 +283,18 @@ class Parsing(unittest.TestCase):
             with self.assertRaises(SpecError) as caught:
                 parse_version("v1", root)
             self.assertIn("class 'undeclared' is not a declared class", str(caught.exception))
+
+    def test_each_schema_id_is_the_url_it_is_published_at(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for path in VERSIONED_SCHEMAS:
+                (root / path).parent.mkdir(exist_ok=True)
+                (root / path).write_text(json.dumps({"$id": f"https://spec.openlint.org/v1/draft/{path}"}))
+            self.assertEqual(check_schema_id("v1", root), [])
+            self.assertEqual(len(check_schema_id("1.0.0", root)), 2)
+            (root / "conformance/test.schema.json").write_text("{}")
+            self.assertEqual(len(check_schema_id("v1", root)), 1)
+            self.assertIn("conformance/test.schema.json: $id is None; it has to be 'https://spec.openlint.org/v1/draft/conformance/test.schema.json'", check_schema_id("v1", root)[0])
 
     def test_the_test_schema_lives_with_the_tests(self):
         with tempfile.TemporaryDirectory() as tmp:

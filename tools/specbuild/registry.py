@@ -44,7 +44,7 @@ def registry(version: Version) -> dict:
 
 
 def validate(schema: dict, data, path: str = "$") -> list[str]:
-    """Check data against the subset of JSON Schema the registry schema uses."""
+    """Check data against the subset of JSON Schema that the registry schema and the test schema use."""
     errors: list[str] = []
     if "const" in schema and (data != schema["const"] or type(data) is not type(schema["const"])):
         errors.append(f"{path}: expected {schema['const']!r}")
@@ -59,6 +59,8 @@ def validate(schema: dict, data, path: str = "$") -> list[str]:
     if isinstance(data, str) and "pattern" in schema and not re.search(schema["pattern"], data):
         errors.append(f"{path}: {data!r} does not match {schema['pattern']}")
     if isinstance(data, dict):
+        if len(data) < schema.get("minProperties", 0):
+            errors.append(f"{path}: expected at least {schema['minProperties']} properties, got {len(data)}")
         for key in schema.get("required", []):
             if key not in data:
                 errors.append(f"{path}: missing {key!r}")
@@ -68,8 +70,10 @@ def validate(schema: dict, data, path: str = "$") -> list[str]:
                 errors.extend(validate(props[key], value, f"{path}.{key}"))
             elif schema.get("additionalProperties") is False:
                 errors.append(f"{path}: unexpected property {key!r}")
-    if isinstance(data, list) and "items" in schema:
-        for i, item in enumerate(data):
+    if isinstance(data, list):
+        if len(data) < schema.get("minItems", 0):
+            errors.append(f"{path}: expected at least {schema['minItems']} items, got {len(data)}")
+        for i, item in enumerate(data if "items" in schema else []):
             errors.extend(validate(schema["items"], item, f"{path}[{i}]"))
     return errors
 

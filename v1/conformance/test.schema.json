@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.openlint.org/v1/draft/conformance/test.schema.json",
   "title": "OpenLint specification conformance test",
   "description": "One conformance test of the OpenLint Ruleset Specification: the test.json file in a test directory, next to the fixtures it names.",
   "type": "object",
@@ -9,14 +10,15 @@
     "for": {
       "type": "array",
       "description": "The requirements the test covers. They all belong to one class.",
+      "minItems": 1,
       "items": { "type": "string", "pattern": "^/(req|per)(/[a-z0-9]+(-[a-z0-9]+)*){2,}$" }
     },
     "class": {
       "type": "string",
-      "description": "The conformance class of the requirements in `for`. The build checks it.",
+      "description": "The conformance class of the requirements in `for`, by its name without `/conf/`, such as `ruleset-core`. The build checks it.",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
     },
-    "purpose": { "type": "string", "description": "One sentence that says what conforms." },
+    "purpose": { "type": "string", "description": "One sentence that says what conforms.", "pattern": "\\S" },
     "ruleset": { "type": "string", "description": "The ruleset fixture. The default is `ruleset.yaml`." },
     "document": {
       "type": "string",
@@ -30,6 +32,7 @@
     "expect": {
       "type": "object",
       "description": "What the linter does: the ruleset is valid or invalid, the linter rejects the ruleset, or it produces results.",
+      "minProperties": 1,
       "additionalProperties": false,
       "properties": {
         "ruleset": { "enum": ["valid", "invalid"] },
