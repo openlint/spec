@@ -2,6 +2,7 @@
   "for": [
     "/req/then/field-key"
   ],
+  "class": "linter-core",
   "purpose": "With `field: \"@key\"` on a matched object, the function sees each of its property keys; the key that does not match the pattern is reported.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

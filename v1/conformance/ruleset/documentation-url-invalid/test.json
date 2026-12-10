@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "A ruleset whose `documentationUrl` is not a URI is invalid.",
   "ruleset": "ruleset.yaml",
   "expect": {

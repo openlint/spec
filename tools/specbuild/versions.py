@@ -253,10 +253,13 @@ def attach_tests(tests: list[Test], by_id: dict[str, Requirement], class_by_name
                 continue
             req.tests.append(test.id)
             klasses.add(req.klass)
+        if test.klass not in class_by_name:
+            errors.append(f"{loc}: class {test.klass!r} is not a declared class")
         if len(klasses) > 1:
             errors.append(f"{loc}: covers requirements from several classes ({', '.join(sorted(klasses))}); a test belongs to one class")
-        elif klasses:
-            test.klass = klasses.pop()
+        elif klasses and test.klass != next(iter(klasses)):
+            errors.append(f"{loc}: class is {test.klass!r}, but its requirements belong to {next(iter(klasses))!r}")
+        elif klasses and test.klass in class_by_name:
             test.target = class_by_name[test.klass].target
             class_by_name[test.klass].tests.append(test.id)
             if test.target == "ruleset" and set(test.expect) != {"ruleset"}:

@@ -13,12 +13,14 @@ from .scan import open_issues
 from .schema_tables import load_formats
 
 SCHEMA_ID = re.compile(r'"\$id": "[^"]*"')
+# The schemas a version publishes under its own URL, by their path in the version's folder.
+VERSIONED_SCHEMAS = ("ruleset.schema.json", "conformance/test.schema.json")
 
 
 def with_id(schema_text: str, url: str) -> str:
     """The schema with its one $id set to url, the rest of the file unchanged."""
     if len(SCHEMA_ID.findall(schema_text)) != 1:
-        raise SpecError("the schema needs exactly one $id")
+        raise SpecError(f"the schema published at {url} needs exactly one $id")
     return SCHEMA_ID.sub(f'"$id": "{url}"', schema_text)
 
 
@@ -44,11 +46,18 @@ def check_includes(source_dir: Path, source: str) -> list[str]:
 
 
 def check_schema_id(name: str, source_dir: Path) -> list[str]:
-    url = f"{BASE_URL}/{published_path(name)}/ruleset.schema.json"
-    found = json.loads(schema_file(source_dir).read_text(encoding="utf-8")).get("$id")
-    if found != url:
-        return [f"{rel_path(source_dir, 'ruleset.schema.json')}: $id is {found!r}; it has to be {url!r}, the URL the schema is published at"]
-    return []
+    """The $id of each schema is the URL the schema is published at. A schema that is missing or cannot be read is reported where it is loaded."""
+    errors = []
+    for path in VERSIONED_SCHEMAS:
+        try:
+            schema = json.loads((source_dir / path).read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            continue
+        url = f"{BASE_URL}/{published_path(name)}/{path}"
+        found = schema.get("$id") if isinstance(schema, dict) else None
+        if found != url:
+            errors.append(f"{rel_path(source_dir, path)}: $id is {found!r}; it has to be {url!r}, the URL the schema is published at")
+    return errors
 
 
 def check_formats(source_dir: Path) -> list[str]:

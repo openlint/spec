@@ -2,6 +2,7 @@
   "for": [
     "/req/parser-options/incompatible-values"
   ],
+  "class": "linter-core",
   "purpose": "A YAML mapping key that is a number, not a string, has no JSON representation and is reported as an error by default.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

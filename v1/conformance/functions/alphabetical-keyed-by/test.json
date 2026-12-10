@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/alphabetical"
   ],
+  "class": "linter-core",
   "purpose": "With `keyedBy`, an array of objects is compared by that property.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

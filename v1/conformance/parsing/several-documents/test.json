@@ -2,6 +2,7 @@
   "for": [
     "/req/parsing/several-documents"
   ],
+  "class": "linter-core",
   "purpose": "A YAML file with two documents gets a `parser` error, and the rules run on the first document.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

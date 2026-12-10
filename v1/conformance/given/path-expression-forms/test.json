@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "A JSONPath expression starting with `$` and an alias reference starting with `#` are both valid.",
   "ruleset": "ruleset.yaml",
   "expect": {

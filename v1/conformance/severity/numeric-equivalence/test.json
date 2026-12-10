@@ -2,6 +2,7 @@
   "for": [
     "/req/severity/numeric-equivalence"
   ],
+  "class": "linter-core",
   "purpose": "A rule with `severity: 0` reports with the severity of `error`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/then/apply-each"
   ],
+  "class": "linter-core",
   "purpose": "Two invocations that both fail on the same node produce two results.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

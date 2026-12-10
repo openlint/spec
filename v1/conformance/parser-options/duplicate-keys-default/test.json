@@ -2,6 +2,7 @@
   "for": [
     "/req/parser-options/duplicate-keys"
   ],
+  "class": "linter-core",
   "purpose": "A duplicate key is reported as an error by default.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

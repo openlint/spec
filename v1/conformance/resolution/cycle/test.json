@@ -2,6 +2,7 @@
   "for": [
     "/req/resolution/cycle"
   ],
+  "class": "linter-core",
   "purpose": "A schema that references itself resolves without error, and a rule sees its `type`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/given/evaluate"
   ],
+  "class": "linter-core",
   "purpose": "Two path expressions in `given` each produce their results.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

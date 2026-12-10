@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.openlint.org/v1/draft/conformance/test.schema.json",
+  "title": "OpenLint specification conformance test",
+  "description": "One conformance test of the OpenLint Ruleset Specification: the test.json file in a test directory, next to the fixtures it names.",
+  "type": "object",
+  "required": ["for", "class", "purpose", "expect"],
+  "additionalProperties": false,
+  "properties": {
+    "for": {
+      "type": "array",
+      "description": "The requirements the test covers. They all belong to one class.",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^/(req|per)(/[a-z0-9]+(-[a-z0-9]+)*){2,}$" }
+    },
+    "class": {
+      "type": "string",
+      "description": "The conformance class of the requirements in `for`, by its name without `/conf/`, such as `ruleset-core`. The build checks it.",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "purpose": { "type": "string", "description": "One sentence that says what conforms.", "pattern": "\\S" },
+    "ruleset": { "type": "string", "default": "ruleset.yaml", "description": "The ruleset fixture." },
+    "document": {
+      "type": "string",
+      "description": "The document fixture, for a linter test. A ruleset test has none, and the runner lints an empty document."
+    },
+    "files": {
+      "type": "array",
+      "description": "Other fixtures the test needs, such as an extended ruleset or a custom function.",
+      "items": { "type": "string" }
+    },
+    "expect": {
+      "type": "object",
+      "description": "What the linter does, in one of three forms: the ruleset is valid or invalid, the linter rejects the ruleset, or it produces results.",
+      "oneOf": [
+        {
+          "description": "The ruleset is valid or invalid.",
+          "required": ["ruleset"],
+          "additionalProperties": false,
+          "properties": { "ruleset": { "enum": ["valid", "invalid"] } }
+        },
+        {
+          "description": "The linter rejects the ruleset.",
+          "required": ["rejected"],
+          "additionalProperties": false,
+          "properties": { "rejected": { "const": true } }
+        },
+        {
+          "description": "The linter produces results.",
+          "required": ["results"],
+          "additionalProperties": false,
+          "properties": {
+            "results": {
+              "type": "array",
+              "description": "The linter has to produce as many results as this lists. Each entry has to match one actual result on the fields it names. `${document}` stands for the absolute path of the document fixture.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "code": { "type": "string" },
+                  "message": { "type": "string" },
+                  "path": { "type": "array", "items": { "type": ["string", "integer"] } },
+                  "severity": { "type": "integer" },
+                  "source": { "type": "string" },
+                  "range": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "start": {
+                        "type": "object",
+                        "required": ["line", "character"],
+                        "additionalProperties": false,
+                        "properties": { "line": { "type": "integer" }, "character": { "type": "integer" } }
+                      },
+                      "end": {
+                        "type": "object",
+                        "required": ["line", "character"],
+                        "additionalProperties": false,
+                        "properties": { "line": { "type": "integer" }, "character": { "type": "integer" } }
+                      }
+                    }
+                  },
+                  "has": {
+                    "type": "array",
+                    "description": "Fields that have to be present, whatever their value.",
+                    "items": { "type": "string" }
+                  }
+                }
+              }
+            },
+            "ordered": { "type": "boolean", "default": false, "description": "Whether the results have to come in the order listed." }
+          }
+        }
+      ]
+    }
+  }
+}

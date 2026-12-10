@@ -2,6 +2,7 @@
   "for": [
     "/req/formats/identifiers"
   ],
+  "class": "linter-core",
   "purpose": "An OpenAPI 3.1 document is detected as `oas3_1` and not as `oas3_0`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

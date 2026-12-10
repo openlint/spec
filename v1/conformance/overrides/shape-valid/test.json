@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "An override with a non-empty `files` array is valid.",
   "ruleset": "ruleset.yaml",
   "expect": {

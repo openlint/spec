@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/schema"
   ],
+  "class": "ruleset-core",
   "purpose": "A `functions` value that is a string is invalid.",
   "ruleset": "ruleset.yaml",
   "files": [

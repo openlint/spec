@@ -7,6 +7,7 @@
     "/req/given/alias-expansion",
     "/req/result/severity"
   ],
+  "class": "linter-core",
   "purpose": "The running example of the Linting chapter: a ruleset that extends a base, enables a rule by shorthand, declares an alias, and overrides a severity for legacy documents, linting one legacy document.",
   "ruleset": "ruleset.yaml",
   "document": "legacy/petstore.yaml",

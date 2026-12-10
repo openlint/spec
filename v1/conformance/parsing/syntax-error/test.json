@@ -2,6 +2,7 @@
   "for": [
     "/req/parsing/syntax-error"
   ],
+  "class": "linter-core",
   "purpose": "A YAML document with an unclosed flow sequence is reported as a `parser` error.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

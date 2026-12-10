@@ -2,6 +2,7 @@
   "for": [
     "/req/overrides/order"
   ],
+  "class": "linter-core",
   "purpose": "Of two overrides that both match, the later one wins.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

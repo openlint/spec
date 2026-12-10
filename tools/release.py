@@ -20,8 +20,9 @@ from v2/. What it does, in order:
   3. Snapshots index.bs, the includes, formats.json, conformance/, and the
      schema into releases/<version>/ and rewrites the copy's metadata so that it
      describes itself as that release: label, fixed date, its own URL, no
-     working-draft warning, and a pointer to the draft. The schema's $id
-     becomes the release's URL.
+     working-draft warning, and a pointer to the draft. The $id of the
+     ruleset schema and of conformance/test.schema.json becomes its URL in
+     the release.
   4. Points "Previous Version" and "Latest release" at the new release, in the
      draft of its major version and in every later draft whose major version has no release yet.
 
@@ -38,7 +39,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from specbuild.checks import check_across_versions, with_id
+from specbuild.checks import VERSIONED_SCHEMAS, check_across_versions, with_id
 from specbuild.config import BASE_URL, RELEASES, ROOT, SpecError
 from specbuild.scan import METADATA_OPEN, open_issues, parse_attrs
 from specbuild.site import build_version
@@ -136,7 +137,7 @@ def main(argv: list[str]) -> int:
         "!Latest release": f'<a href="{BASE_URL}/{version}/">{BASE_URL}/{version}/</a>',
     }
     try:
-        schema_text = with_id((draft_dir / "ruleset.schema.json").read_text(encoding="utf-8"), f"{BASE_URL}/{version}/ruleset.schema.json")
+        schema_texts = {path: with_id((draft_dir / path).read_text(encoding="utf-8"), f"{BASE_URL}/{version}/{path}") for path in VERSIONED_SCHEMAS}
         release_source = edit_metadata(
             draft_source,
             set_keys={
@@ -173,7 +174,8 @@ def main(argv: list[str]) -> int:
             shutil.copy(include, staging / include.name)
         shutil.copy(draft_dir / "formats.json", staging / "formats.json")
         shutil.copytree(draft_dir / "conformance", staging / "conformance")
-        (staging / "ruleset.schema.json").write_text(schema_text, encoding="utf-8")
+        for path, schema_text in schema_texts.items():
+            (staging / path).write_text(schema_text, encoding="utf-8")
         (staging / "index.bs").write_text(release_source, encoding="utf-8")
         staging.rename(release_dir)
     except BaseException:

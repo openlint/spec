@@ -2,6 +2,7 @@
   "for": [
     "/req/document/any-root"
   ],
+  "class": "linter-core",
   "purpose": "An empty file is the document `null`, and a rule on `$` sees it.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

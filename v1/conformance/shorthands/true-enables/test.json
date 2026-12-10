@@ -2,6 +2,7 @@
   "for": [
     "/req/shorthands/true"
   ],
+  "class": "linter-core",
   "purpose": "`true` enables a rule that is off by default, at the severity it was defined with.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

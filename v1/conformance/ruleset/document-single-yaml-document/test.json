@@ -2,6 +2,7 @@
   "for": [
     "/req/ruleset/single-document"
   ],
+  "class": "ruleset-core",
   "purpose": "A YAML stream with one document, with an explicit document marker, is valid.",
   "ruleset": "ruleset.yaml",
   "expect": {

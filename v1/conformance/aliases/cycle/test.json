@@ -2,6 +2,7 @@
   "for": [
     "/req/aliases/no-cycle"
   ],
+  "class": "ruleset-core",
   "purpose": "Two aliases that refer to each other are invalid.",
   "ruleset": "ruleset.yaml",
   "expect": {

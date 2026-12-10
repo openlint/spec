@@ -2,6 +2,7 @@
   "for": [
     "/req/extension-properties/ignored"
   ],
+  "class": "linter-core",
   "purpose": "Extension properties at the root and on a rule change nothing about the results.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

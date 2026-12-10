@@ -2,6 +2,7 @@
   "for": [
     "/req/then/function-known"
   ],
+  "class": "ruleset-core",
   "purpose": "A rule naming a function that is neither core nor declared is invalid.",
   "ruleset": "ruleset.yaml",
   "expect": {

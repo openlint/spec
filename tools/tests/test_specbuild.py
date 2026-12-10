@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -12,17 +13,34 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import conformance
 import release
-from specbuild.checks import check_discussion_links, check_issues_index, check_underscore_emphasis, compare_drafts
+from specbuild.checks import (
+    VERSIONED_SCHEMAS,
+    check_discussion_links,
+    check_issues_index,
+    check_schema_id,
+    check_underscore_emphasis,
+    compare_drafts,
+    with_id,
+)
 from specbuild.config import SpecError
 from specbuild.fixtures import fixture_path
 from specbuild.fixtures import load_tests as read_tests
 from specbuild.model import Requirement, Test, Version
+from specbuild.registry import check_registry, inlined, registry, unsupported, validate
 from specbuild.render import quote_markup, source_text
 from specbuild.scan import parse_attrs
 from specbuild.schema_tables import schema_table, type_cell
 from specbuild.versions import parse_version
 
 SRC = Path("src")
+TEST_SCHEMA = Path(__file__).resolve().parents[2] / "v1/conformance/test.schema.json"
+
+
+def conformance_dir(root: Path) -> Path:
+    conf = root / "conformance"
+    conf.mkdir(parents=True, exist_ok=True)
+    shutil.copy(TEST_SCHEMA, conf / "test.schema.json")
+    return conf
 
 
 def requirement(rid: str, body: str, status: str = "", kind: str = "req", klass: str = "linter-core", line: int = 1) -> Requirement:
@@ -52,20 +70,105 @@ class Fixtures(unittest.TestCase):
     def test_load_tests_reads_ids_and_reports_problems(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            conformance_dir(root)
             good = root / "conformance/given/present"
             good.mkdir(parents=True)
             (good / "ruleset.yaml").write_text("rules: {}\n")
-            (good / "test.json").write_text(json.dumps({"for": "/req/given/evaluate", "purpose": "Runs.", "expect": {"ruleset": "valid"}}))
+            (good / "test.json").write_text(json.dumps({"for": ["/req/given/evaluate"], "class": "linter-core", "purpose": "Runs.", "expect": {"ruleset": "valid"}}))
             bad = root / "conformance/given/broken"
             bad.mkdir()
-            (bad / "test.json").write_text(json.dumps({"for": ["/req/x/y"], "purpose": "", "ruleset": "../../x.yaml", "expect": {"nope": 1}}))
+            (bad / "test.json").write_text(json.dumps({"for": ["/req/x/y"], "class": "linter-core", "purpose": "Runs.", "ruleset": "../../x.yaml", "expect": {"ruleset": "valid"}}))
             tests, errors = read_tests(root)
             self.assertEqual([t.id for t in tests], ["/conf/given/broken", "/conf/given/present"])
             self.assertEqual(tests[1].covers, ["/req/given/evaluate"])
             joined = "\n".join(errors)
-            self.assertIn("'purpose' is missing", joined)
             self.assertIn("relative path inside the test directory", joined)
-            self.assertIn("'expect' keys must be among", joined)
+            self.assertEqual(tests[1].klass, "linter-core")
+
+    def test_the_schema_rejects_a_missing_class_and_unknown_keys(self):
+        valid = {"for": ["/req/given/evaluate"], "class": "linter-core", "purpose": "Runs.", "expect": {"ruleset": "valid"}}
+        cases = {
+            "missing 'class'": {k: v for k, v in valid.items() if k != "class"},
+            "unexpected property 'extra'": {**valid, "extra": 1},
+            "unexpected property 'nope'": {**valid, "expect": {"nope": 1}},
+            "expected array": {**valid, "for": "/req/given/evaluate"},
+            "expected True": {**valid, "expect": {"rejected": 1}},
+            "expected integer, got bool": {**valid, "expect": {"results": [{"severity": True}]}},
+            "$.for: expected at least 1 items, got 0": {**valid, "for": []},
+            "$.purpose: ' ' does not match": {**valid, "purpose": " "},
+            "$.expect: matches none of the 3 alternatives in oneOf": {**valid, "expect": {}},
+            "$.expect: unexpected property 'results'": {**valid, "expect": {"ruleset": "valid", "results": []}},
+            "$.expect: unexpected property 'rejected'": {**valid, "expect": {"rejected": True, "results": []}},
+            "$.expect: missing 'results'": {**valid, "expect": {"ordered": True}},
+            "$.expect.ordered: expected boolean, got int": {**valid, "expect": {"results": [], "ordered": 1}},
+            "$.expect.results[2]: unexpected property 'nope'": {**valid, "expect": {"results": [{"severity": True}, {"severity": True}, {"nope": 1}]}},
+        }
+        forms = [{**valid, "expect": e} for e in ({"ruleset": "invalid"}, {"rejected": True}, {"results": []}, {"results": [{"code": "r"}], "ordered": True},
+                                                        {"results": [], "ordered": False})]
+        for expected, data in [*(("", form) for form in forms), *cases.items()]:
+            with tempfile.TemporaryDirectory() as tmp:
+                d = conformance_dir(Path(tmp)) / "given/one"
+                d.mkdir(parents=True)
+                (d / "ruleset.yaml").write_text("rules: {}\n")
+                (d / "test.json").write_text(json.dumps(data))
+                tests, errors = read_tests(Path(tmp))
+                if expected:
+                    self.assertIn(expected, "\n".join(errors))
+                    self.assertEqual(tests, [])
+                else:
+                    self.assertEqual(errors, [])
+                    self.assertEqual(len(tests), 1)
+
+
+class Validator(unittest.TestCase):
+    def test_one_of_takes_exactly_one_alternative(self):
+        schema = {"oneOf": [{"type": "integer"}, {"type": "number"}, {"type": "string", "pattern": "^a"}]}
+        self.assertEqual(validate(schema, 1.5), [])
+        self.assertEqual(validate(schema, "ab"), [])
+        self.assertEqual(validate(schema, 1), ["$: matches 2 of the alternatives in oneOf; it has to match exactly one"])
+        none = "$: matches none of the {} alternatives in oneOf. The closest report:"
+        self.assertEqual(validate(schema, "b"), [none.format(3), "$: expected integer, got str", "$: expected number, got str", "$: 'b' does not match ^a"])
+        self.assertEqual(validate({"oneOf": [{"required": ["a", "b"]}, {"required": ["c"]}]}, {}), [none.format(2), "$: missing 'c'"])
+        deep = {"oneOf": [{"required": ["a"]}, {"properties": {"b": {"type": "array", "items": {"type": "integer"}}}}]}
+        self.assertEqual(validate(deep, {"b": ["x", "y"]}), [none.format(2), "$.b[0]: expected integer, got str", "$.b[1]: expected integer, got str"])
+
+    def test_a_ref_names_a_file_and_a_place_in_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "other.json").write_text(json.dumps({"properties": {"a": {"type": "integer"}}}))
+            schema = {"properties": {"x": {"$ref": "other.json#/properties/a"}}}
+            self.assertEqual(validate(schema, {"x": 1}, base=Path(tmp)), [])
+            self.assertEqual(validate(schema, {"x": "1"}, base=Path(tmp)), ["$.x: expected integer, got str"])
+            self.assertEqual(inlined({"description": "X.", "properties": {"x": {"$ref": "other.json#/properties/a", "title": "T"}}}, Path(tmp)),
+                             {"description": "X.", "properties": {"x": {"type": "integer", "title": "T"}}})
+            (Path(tmp) / "loose.json").write_text(json.dumps({"properties": {"a": {"minLength": 3}, "b": {"$ref": "other.json"}}, "title": "T"}))
+            for ref, expected in (("missing.json#/properties/a", "does not resolve"), ("other.json#/properties/b", "does not resolve"),
+                                  ("loose.json#/properties/a", "the build's validator does not know 'minLength'"),
+                                  ("loose.json#/properties/b", "follows a '$ref' only from the registry schema"),
+                                  ("loose.json#/title", "takes only an object as a schema")):
+                with self.assertRaises(SpecError) as caught:
+                    validate({"$ref": ref}, 1, base=Path(tmp))
+                self.assertIn(f"the $ref {ref!r}", str(caught.exception))
+                self.assertIn(expected, str(caught.exception))
+        self.assertEqual(unsupported({"$ref": "other.json#/properties/a"}), ["#: the build's validator follows a '$ref' only from the registry schema"])
+        self.assertEqual(unsupported({"$ref": "other.json#/properties/a"}, refs=True), [])
+        for ref in ("#/properties/a", "other.json#anchor", 1):
+            self.assertEqual(unsupported({"$ref": ref}, refs=True), ["#: the build's validator takes only a '$ref' that names another file, with or without a JSON Pointer"])
+
+    def test_a_schema_the_validator_cannot_check_is_refused(self):
+        self.assertEqual(unsupported(json.loads(TEST_SCHEMA.read_text(encoding="utf-8"))), [])
+        self.assertEqual(unsupported(json.loads((TEST_SCHEMA.parents[2] / "schema/registry.schema.json").read_text(encoding="utf-8")), refs=True), [])
+        schema = {"type": ["object", "date"], "minProperties": 1, "additionalProperties": {"type": "string"},
+                  "properties": {"a": {"type": "array", "uniqueItems": True, "items": {"minLength": 1}}},
+                  "oneOf": [{"description": "Fine."}, True]}
+        know = "the build's validator does not know"
+        self.assertEqual(unsupported(schema), [
+            f"#: {know} 'minProperties'",
+            f"#: {know} the type 'date'",
+            "#: the build's validator takes only true or false for 'additionalProperties'",
+            f"#/properties/a: {know} 'uniqueItems'",
+            f"#/properties/a/items: {know} 'minLength'",
+            "#/oneOf/1: the build's validator takes only an object as a schema",
+        ])
 
 
 class Escaping(unittest.TestCase):
@@ -165,6 +268,13 @@ class Release(unittest.TestCase):
         self.assertEqual(edited, "<pre class='metadata'>\nTitle: U\nDate: 2026-01-01\n</pre>\nbody\n")
 
 
+    def test_a_release_gives_each_schema_its_own_id(self):
+        for path in VERSIONED_SCHEMAS:
+            text = (TEST_SCHEMA.parents[1] / path).read_text(encoding="utf-8")
+            url = f"https://spec.openlint.org/1.0.0/{path}"
+            self.assertEqual(json.loads(with_id(text, url)), {**json.loads(text), "$id": url}, path)
+
+
 MINIMAL_BS = """<pre class='metadata'>
 Title: Tiny
 Text Macro: VERSIONLABEL Working Draft 1.x
@@ -174,6 +284,10 @@ Text Macro: VERSIONLABEL Working Draft 1.x
 
 <div class=class id="/conf/linter-core" data-target=linter>
 Everything.
+</div>
+
+<div class=class id="/conf/linter-extra" data-target=linter>
+More.
 </div>
 
 # Linting # {#linting}
@@ -199,11 +313,11 @@ class Parsing(unittest.TestCase):
             (root / "formats.json").write_text("{}")
             (root / "ruleset.schema.json").write_text(json.dumps({"$id": "https://spec.openlint.org/v1/draft/ruleset.schema.json",
                                                                  "$defs": {"Format": {"enum": []}}}))
-            t = root / "conformance/given/evaluate"
+            t = conformance_dir(root) / "given/evaluate"
             t.mkdir(parents=True)
             (t / "ruleset.yaml").write_text("rules: {}\n")
             (t / "document.yaml").write_text("{}\n")
-            (t / "test.json").write_text(json.dumps({"for": ["/req/given/evaluate"], "purpose": "Runs.", "document": "document.yaml",
+            (t / "test.json").write_text(json.dumps({"for": ["/req/given/evaluate"], "class": "linter-core", "purpose": "Runs.", "document": "document.yaml",
                                                      "expect": {"results": [{"code": "r"}]}}))
             with self.assertRaises(SpecError) as caught:
                 parse_version("v1", root)
@@ -216,6 +330,55 @@ class Parsing(unittest.TestCase):
             self.assertEqual([r.id for r in v.requirements], ["/req/given/evaluate", "/req/given/quiet"])
             self.assertEqual(v.tests[0].klass, "linter-core")
             self.assertIn('<em class="rfc2119">MUST</em>', v.expanded)
+            test_json = json.loads((t / "test.json").read_text())
+            for ordered, carried in ((False, {}), (True, {"ordered": True})):
+                (t / "test.json").write_text(json.dumps({**test_json, "expect": {**test_json["expect"], "ordered": ordered}}))
+                reg = registry(parse_version("v1", root))
+                self.assertEqual(reg["tests"][0]["expect"], {**test_json["expect"], **carried})
+                check_registry(reg, "v1", root)
+            reg["tests"][0].update({"expect": {"ruleset": "valid", "results": []}, "for": [], "class": "/conf/linter-core", "purpose": " ", "ruleset": 1, "files": [1]})
+            with self.assertRaises(SpecError) as caught:
+                check_registry(reg, "v1", root)
+            for expected in ("$.tests[0].expect: matches none of the 3 alternatives in oneOf", "$.tests[0].for: expected at least 1 items", "$.tests[0].class: '/conf/linter-core' does not match",
+                             "$.tests[0].purpose: ' ' does not match", "$.tests[0].ruleset: expected string, got int", "$.tests[0].files[0]: expected string, got int"):
+                self.assertIn(expected, str(caught.exception))
+            for wrong, expected in (("linter-extra", "class is 'linter-extra', but its requirements belong to 'linter-core'"),
+                                    ("no-such-class", "class 'no-such-class' is not a declared class")):
+                (t / "test.json").write_text(json.dumps({**test_json, "class": wrong}))
+                with self.assertRaises(SpecError) as caught:
+                    parse_version("v1", root)
+                self.assertIn(expected, str(caught.exception))
+            (root / "index.bs").write_text(MINIMAL_BS.replace('id="/req/given/evaluate" data-class=linter-core', 'id="/req/given/evaluate" data-class=undeclared'))
+            (t / "test.json").write_text(json.dumps({**test_json, "class": "undeclared"}))
+            with self.assertRaises(SpecError) as caught:
+                parse_version("v1", root)
+            self.assertIn("class 'undeclared' is not a declared class", str(caught.exception))
+
+    def test_each_schema_id_is_the_url_it_is_published_at(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for path in VERSIONED_SCHEMAS:
+                (root / path).parent.mkdir(exist_ok=True)
+                (root / path).write_text(json.dumps({"$id": f"https://spec.openlint.org/v1/draft/{path}"}))
+            self.assertEqual(check_schema_id("v1", root), [])
+            self.assertEqual(len(check_schema_id("1.0.0", root)), 2)
+            (root / "conformance/test.schema.json").write_text("{}")
+            self.assertEqual(len(check_schema_id("v1", root)), 1)
+            self.assertIn("conformance/test.schema.json: $id is None; it has to be 'https://spec.openlint.org/v1/draft/conformance/test.schema.json'", check_schema_id("v1", root)[0])
+
+    def test_the_test_schema_lives_with_the_tests(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "conformance").mkdir()
+            _, errors = read_tests(Path(tmp))
+            self.assertIn("conformance/test.schema.json: file missing", "\n".join(errors))
+            for broken, expected in (("{", r"conformance/test\.schema\.json: .*line 1 column 2"), ("[]", r"conformance/test\.schema\.json: #: the build's validator takes only an object as a schema"),
+                                     ('{"properties": {"expect": {"minProperties": 1}}}', r"conformance/test\.schema\.json: #/properties/expect: the build's validator does not know 'minProperties'")):
+                (Path(tmp) / "conformance/test.schema.json").write_text(broken)
+                tests, errors = read_tests(Path(tmp))
+                self.assertEqual(tests, [])
+                self.assertRegex("\n".join(errors), expected)
+            (Path(tmp) / "conformance/test.schema.json").write_text("{")
+            self.assertEqual(check_schema_id("v1", Path(tmp)), [])
 
 
 if __name__ == "__main__":

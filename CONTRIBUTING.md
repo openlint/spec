@@ -8,7 +8,7 @@ This guide is for anyone who edits the OpenLint ruleset specification. It covers
 
 | Path                                                                      | What                                                                                                                                                                                                                                            |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `v1/`                                                                     | The working draft of 1.x: `index.bs`, `ruleset.schema.json`, the format identifiers and their detection conditions in `formats.json`, the conformance tests, and the boilerplate includes.                                                      |
+| `v1/`                                                                     | The working draft of 1.x: `index.bs`, `ruleset.schema.json`, the format identifiers and their detection conditions in `formats.json`, the conformance tests with the schema of their format, and the boilerplate includes.                      |
 | `releases/<version>/`                                                     | A release: a snapshot of a draft, never edited again. There is none yet.                                                                                                                                                                        |
 | `assets/`                                                                 | The logo, used by every published page.                                                                                                                                                                                                         |
 | `schema/registry.schema.json`                                             | The schema of `requirements.json`, the list of classes, requirements, and tests that the build publishes next to each version.                                                                                                                  |
@@ -205,13 +205,14 @@ The schema always matches the specification. A change to the schema and the matc
 
 ### Tests as data
 
-Every requirement has tests, and every test is data. The build renders Appendix B, and the test list in each requirement block, from the same files that `tools/conformance.py` runs.
+Every requirement has tests, and every test is data. The build renders Appendix B, and the test list in each requirement block, from the same files that `tools/conformance.py` runs. `conformance/test.schema.json` in the draft's folder describes the format of `test.json`, and the build validates every test against it. The build's validator knows a subset of JSON Schema, and the build fails when the schema uses a keyword outside it. A release copies it with the tests, so each version keeps the format its tests were written in. Like the ruleset schema, its `$id` is the URL it is published at, such as `https://spec.openlint.org/v1/draft/conformance/test.schema.json`, and a release's copy takes the release's URL. The registry schema refers to it for the fields a test shares with `test.json`, and the published registry schema has those written out, so it stands alone.
 
 A test is a directory, `conformance/<topic>/<name>/` in the draft's folder, and its identifier is `/conf/<topic>/<name>`. Its topic is the ruleset key or linting step the test exercises, which can differ from its requirements' topic: most tests of `/req/ruleset/schema` are filed under the key they check. The directory holds `test.json` and the fixtures. A test for a ruleset requirement expects the ruleset to be valid or invalid:
 
 ```json
 {
   "for": ["/req/given/alias-defined"],
+  "class": "ruleset-core",
   "purpose": "A rule referencing an alias the ruleset does not declare is invalid.",
   "ruleset": "ruleset.yaml",
   "expect": { "ruleset": "invalid" }
@@ -223,6 +224,7 @@ A test for a linter requirement expects results, or expects the linter to reject
 ```json
 {
   "for": ["/req/result/severity"],
+  "class": "linter-core",
   "purpose": "A rule with `severity: hint` reports `severity: 3`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",
@@ -230,14 +232,15 @@ A test for a linter requirement expects results, or expects the linter to reject
 }
 ```
 
-| Field      | Meaning                                                                                                                                                        |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `for`      | The requirements the test covers. They all belong to one class.                                                                                                |
-| `purpose`  | One sentence that says what conforms.                                                                                                                          |
-| `ruleset`  | The ruleset fixture. The default is `ruleset.yaml`.                                                                                                            |
-| `document` | The document fixture, for a linter test. A ruleset test has none, and the runner lints an empty document.                                                      |
-| `files`    | Other fixtures the test needs, such as an extended ruleset or a custom function.                                                                               |
-| `expect`   | `{"ruleset": "valid"}`, `{"ruleset": "invalid"}`, `{"rejected": true}`, or `{"results": [...]}`, with `"ordered": true` when the order of the results matters. |
+| Field      | Meaning                                                                                                                                                                                |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `for`      | The requirements the test covers. They all belong to one class.                                                                                                                        |
+| `class`    | The conformance class of the requirements in `for`, by its name without `/conf/`, such as `ruleset-core`. The build checks it.                                                         |
+| `purpose`  | One sentence that says what conforms.                                                                                                                                                  |
+| `ruleset`  | The ruleset fixture. The default is `ruleset.yaml`.                                                                                                                                    |
+| `document` | The document fixture, for a linter test. A ruleset test has none, and the runner lints an empty document.                                                                              |
+| `files`    | Other fixtures the test needs, such as an extended ruleset or a custom function.                                                                                                       |
+| `expect`   | `{"ruleset": "valid"}`, `{"ruleset": "invalid"}`, `{"rejected": true}`, or `{"results": [...]}`, with `"ordered": true` when the order of the results matters. The default is `false`. |
 
 The linter has to produce as many results as `results` lists. Each listed entry has to match one actual result on the fields the entry names. `"has"` lists fields that have to be present, whatever their value. `"${document}"` stands for the absolute path of the document fixture. Fixture names are paths inside the test directory; a name that leaves it, or a symbolic link, fails the build.
 
@@ -295,14 +298,14 @@ The build checks that no change is missed:
 - A requirement that both drafts list as current has the same kind, class, status, and source text in both. Otherwise the build fails and names the line in each draft.
 - A test that differs between the drafts, or that the later draft lacks, is reported.
 
-The build does not compare informative text. To see every difference between two drafts, run `diff v1/index.bs v2/index.bs`. Apart from what 2.x changes on purpose, the drafts differ only where they name their major version: the metadata, the schema URLs in Appendix D, and the schema's `$id`.
+The build does not compare informative text. To see every difference between two drafts, run `diff v1/index.bs v2/index.bs`. Apart from what 2.x changes on purpose, the drafts differ only where they name their major version: the metadata, the schema URLs in Appendix D, and the `$id` of each schema.
 
 ### Start a new major version
 
 Start the next draft only when the community accepts the first change that breaks the current major version. To start it:
 
 1. Copy the latest draft folder, such as `v2/` to `v3/`.
-2. Set the `$id` in the new `ruleset.schema.json` to the URL the draft's schema is published at, such as `https://spec.openlint.org/v3/draft/ruleset.schema.json`. The build fails until you do.
+2. Set the `$id` in the new `ruleset.schema.json` and `conformance/test.schema.json` to the URL each is published at, such as `https://spec.openlint.org/v3/draft/ruleset.schema.json`. The build fails until you do.
 3. In the new `index.bs`, update every place that names the major version: `ED`, the `VERSIONLABEL` text macro, `Custom Warning Text`, and the schema URLs in Appendix D. A `diff` with the old draft shows these places.
 
 The build finds the new draft by its folder name and publishes it at `/v<major>/draft/`.
@@ -315,7 +318,7 @@ To cut a release, run `tools/release.py <version>`. It cuts the release from the
 
 1. It runs every check of the build, Bikeshed included, and refuses when an issue or a `proposed` requirement remains.
 2. It adds `data-since="<version>"` to every requirement in the draft that has none, and to the same requirements in every later draft.
-3. It copies `index.bs`, the includes, `formats.json`, `conformance/`, and `ruleset.schema.json` into `releases/<version>/`. It rewrites the copy's metadata with the version label, the date, its own URL, a link to the draft, and no draft warning, and sets the schema's `$id` to the release's URL.
+3. It copies `index.bs`, the includes, `formats.json`, `conformance/`, and `ruleset.schema.json` into `releases/<version>/`. It rewrites the copy's metadata with the version label, the date, its own URL, a link to the draft, and no draft warning, and sets the `$id` of `ruleset.schema.json` and `conformance/test.schema.json` to their URLs in the release.
 4. It points "Previous Version" and "Latest release" at the new release, in the draft of its major version and in every later draft whose major version has no release yet.
 
 It refuses to overwrite a release that exists. Record what changed since the last release in Appendix C of the draft.

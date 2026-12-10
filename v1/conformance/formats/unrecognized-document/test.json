@@ -2,6 +2,7 @@
   "for": [
     "/req/formats/unrecognized-document"
   ],
+  "class": "linter-core",
   "purpose": "A document that has none of the ruleset's formats gets one warning and no rule results.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

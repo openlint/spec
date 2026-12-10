@@ -2,6 +2,7 @@
   "for": [
     "/req/then/apply-each"
   ],
+  "class": "linter-core",
   "purpose": "One invocation whose function returns two problems produces two results.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

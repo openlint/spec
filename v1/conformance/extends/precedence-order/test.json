@@ -2,6 +2,7 @@
   "for": [
     "/req/extends/order"
   ],
+  "class": "linter-core",
   "purpose": "Of two extended rulesets defining the same rule, the later one wins.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

@@ -2,6 +2,7 @@
   "for": [
     "/req/custom-functions/problem-path"
   ],
+  "class": "linter-custom-functions",
   "purpose": "A problem with a `path` is reported there; one whose path is not in the document is reported at the root.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

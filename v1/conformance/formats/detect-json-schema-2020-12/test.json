@@ -2,6 +2,7 @@
   "for": [
     "/req/formats/identifiers"
   ],
+  "class": "linter-core",
   "purpose": "A `$schema` of draft 2020-12 is `jsonSchemaDraft2020_12` and not draft 7.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

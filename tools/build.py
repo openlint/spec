@@ -40,7 +40,8 @@ mechanically:
     invalid, no results, or rejected
   * an example block that names a fixture (data-fixture) is identical to it
   * fixture names stay inside their test directory and are plain files; a
-    test.json has the field types the registry schema describes
+    test.json matches the draft's conformance/test.schema.json, and its class
+    is the class of the requirements it covers
   * an include names a file next to the draft or one the build generates
   * formats.json and the schema's Format enum list the same identifiers
   * emphasis is written *text*, not _text_, and a discussion is always linked
@@ -57,8 +58,9 @@ mechanically:
     same kind, class, status, and source text in both; a test that differs
     between them, or that the later draft lacks, is reported
   * requirements.json matches schema/registry.schema.json
-  * the ruleset schema's $id is the URL it is published at, so each release's
-    schema has an identity of its own
+  * the $id of the ruleset schema and of conformance/test.schema.json is the
+    URL it is published at, so each release's schemas have an identity of
+    their own
   * every property in a table generated from the ruleset schema has a
     description, and no description uses a BCP 14 keyword
   * implementations are named only in issues and the provenance appendix,

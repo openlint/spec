@@ -2,6 +2,7 @@
   "for": [
     "/req/resolution/external"
   ],
+  "class": "linter-core",
   "purpose": "A `$ref` to another file, relative to the document, is replaced by the referenced schema.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

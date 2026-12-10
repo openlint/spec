@@ -2,6 +2,7 @@
   "for": [
     "/req/aliases/compose"
   ],
+  "class": "linter-core",
   "purpose": "An alias defined through another alias expands to the full path.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",

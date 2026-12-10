@@ -2,6 +2,7 @@
   "for": [
     "/req/functions/falsy"
   ],
+  "class": "linter-core",
   "purpose": "`falsy` fails on an empty array, an empty object, and a string, and passes on `false`, `\"\"`, `0`, and `null`.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",
