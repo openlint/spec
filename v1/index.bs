@@ -130,6 +130,8 @@ The example above only shows the shape. Its status, `example`, marks that it is 
 
 Every requirement is listed by class in [[#requirements-index]], and every test with its fixtures in [[#conformance-tests]]. Open questions appear as issue blocks where they arise, and the [[#issues-index]] at the end of the document collects them. A release carries no issues.
 
+Version 1 states the format as the linters named in [[#provenance]] behave. Thus some requirements record inherited behavior.
+
 ## Versions of this document ## {#versions}
 
 Releases are numbered as Semantic Versioning 2.0.0 [[SEMVER]] prescribes. A patch release corrects the text or the tests without changing what conforms, a minor release adds requirements that every ruleset conforming to the previous release still satisfies, which can include new requirements for linters, and a major release is anything else. Each release has its own URL and never changes once published.
