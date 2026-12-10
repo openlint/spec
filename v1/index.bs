@@ -1382,11 +1382,13 @@ It applies to arrays and objects.
 
 <table class="data"><thead><tr><th>Option</th><th>Type</th><th>Required</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td>`keyedBy`</td><td>string</td><td></td><td></td><td>For an array of objects, the property to compare the elements by.</td></tr></tbody></table>
 
-`alphabetical` compares each element with the one after it. The elements of an object are its keys, in the order of the document. With the option `keyedBy`, it compares the value of that property in each element instead of the element itself. The table says when a compared value is out of order with the next one.
-
-<table class="data"><thead><tr><th>Value</th><th>Next value</th><th>Out of order when</th></tr></thead><tbody><tr><td>A number</td><td>A number or a numeric string</td><td>The value is greater than the next one, where a numeric string counts as the number it denotes.</td></tr><tr><td>A string</td><td>A string</td><td>The value sorts after the next one, also when both are numeric strings, unless only the next one is a numeric string.</td></tr><tr><td>A number</td><td>A string that is not numeric</td><td>Never.</td></tr><tr><td>A string</td><td>A number</td><td>Never.</td></tr><tr><td>A boolean, null, an array, or an object</td><td>Any value</td><td>Always.</td></tr><tr><td>Any value</td><td>A boolean, null, an array, or an object</td><td>Always.</td></tr></tbody></table>
+`alphabetical` compares each element with the one after it. The elements of an object are its keys, in the order of the document. With the option `keyedBy`, it compares the value of that property in each element instead of the element itself.
 
 A numeric string is a string that reads as a number, as the grammar <a href="https://262.ecma-international.org/16.0/#prod-StringNumericLiteral">`StringNumericLiteral`</a> of ECMAScript [[!ECMA-262-2025]] defines. An empty string, or one of only white space, is numeric too and counts as 0.
+
+The table says when a compared value is out of order with the next one.
+
+<table class="data"><thead><tr><th>Value</th><th>Next value</th><th>Out of order when</th></tr></thead><tbody><tr><td>A number</td><td>A number or a numeric string</td><td>The value is greater than the next one, where a numeric string counts as the number it denotes.</td></tr><tr><td>A number</td><td>A string that is not numeric</td><td>Never.</td></tr><tr><td>A numeric string</td><td>A number</td><td>Never.</td></tr><tr><td>A numeric string</td><td>A string</td><td>The value sorts after the next one, also when both are numeric strings.</td></tr><tr><td>A string that is not numeric</td><td>A number or a numeric string</td><td>Never.</td></tr><tr><td>A string that is not numeric</td><td>A string that is not numeric</td><td>The value sorts after the next one.</td></tr><tr><td>A boolean, null, an array, or an object</td><td>Any value</td><td>Always.</td></tr><tr><td>Any value</td><td>A boolean, null, an array, or an object</td><td>Always.</td></tr></tbody></table>
 
 Strings are ordered for the locale the linter runs under, as the Unicode Collation Algorithm [[!UTS10]] and the locale data of CLDR [[!UTS35]] define.
 
