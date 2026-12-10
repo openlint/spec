@@ -1658,3 +1658,5 @@ A linter also rejects, for the documents an override applies to, what <a href="#
 <h2 class="appendix" id="provenance">Appendix E: Provenance</h2>
 
 The format described here originates in Spectral [[SPECTRAL]] by Stoplight, licensed Apache-2.0. OpenLint, the reference implementation, is <a href="https://github.com/openlint/openlint">openlint/openlint</a>, forked from Spectral; the issues in the working draft describe its behavior by name. The specification and schema were first derived from Spectral's validation meta-schemas and guides. The OpenLint community drafted them in api-commons before the project had its name, and then moved them to <a href="https://github.com/openlint/spec">openlint/spec</a>. Its conformance classes follow the model of the <a href="https://docs.ogc.org/is/17-069r4/17-069r4.html">OGC API standards</a>.
+
+Version 1 of this specification states the format as Spectral and OpenLint behave. Thus some requirements record inherited behavior, and are not design decisions of this specification.
