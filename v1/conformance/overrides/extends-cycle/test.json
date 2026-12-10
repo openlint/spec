@@ -1,0 +1,11 @@
+{
+  "for": [
+    "/req/extends/no-cycle"
+  ],
+  "class": "ruleset-core",
+  "purpose": "A ruleset with an override whose `extends` identifies the ruleset itself is invalid, even when the override applies to no document.",
+  "ruleset": "ruleset.yaml",
+  "expect": {
+    "ruleset": "invalid"
+  }
+}

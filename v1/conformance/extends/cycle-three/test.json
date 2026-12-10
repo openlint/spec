@@ -1,0 +1,15 @@
+{
+  "for": [
+    "/req/extends/no-cycle"
+  ],
+  "class": "ruleset-core",
+  "purpose": "A ruleset that extends a second ruleset, which extends a third that extends the first, is invalid.",
+  "ruleset": "ruleset.yaml",
+  "files": [
+    "second.yaml",
+    "third.yaml"
+  ],
+  "expect": {
+    "ruleset": "invalid"
+  }
+}
