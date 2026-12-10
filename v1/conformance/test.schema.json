@@ -19,7 +19,7 @@
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
     },
     "purpose": { "type": "string", "description": "One sentence that says what conforms.", "pattern": "\\S" },
-    "ruleset": { "type": "string", "description": "The ruleset fixture. The default is `ruleset.yaml`." },
+    "ruleset": { "type": "string", "default": "ruleset.yaml", "description": "The ruleset fixture." },
     "document": {
       "type": "string",
       "description": "The document fixture, for a linter test. A ruleset test has none, and the runner lints an empty document."
@@ -88,7 +88,7 @@
                 }
               }
             },
-            "ordered": { "const": true, "description": "The results have to come in the order listed." }
+            "ordered": { "type": "boolean", "default": false, "description": "Whether the results have to come in the order listed." }
           }
         }
       ]

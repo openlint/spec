@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .config import BASE_URL, BIKESHED, BUILD, REGISTRY_SCHEMA, SCHEMA_REQUIREMENT, SITE, SpecError, schema_file, semver_key
 from .model import Test, Version, test_files
-from .registry import check_registry, registry
+from .registry import check_registry, inlined, registry
 from .render import conformance_appendix, link, listing_page, outcome_badge, plain_html, quote_markup, requirements_index
 from .schema_tables import formats_table
 
@@ -41,7 +41,7 @@ def build_version(version: Version, site: Path = SITE, build: Path = BUILD) -> P
     (build_dir / "schema-gaps.include").write_text(
         "<ul>" + "".join(f"<li>{link(r.id)}: {quote_markup(r.body)}</li>" for r in gaps) + "</ul>", encoding="utf-8")
     reg = registry(version)
-    check_registry(reg, version.name)
+    check_registry(reg, version.name, version.source_dir)
     out_file = out_dir / "index.html"
     result = subprocess.run(  # noqa: PLW1510, the exit code is read below
         [BIKESHED, "--die-on=link-error", "spec", str(build_dir / "index.bs"), str(out_file)],
@@ -52,7 +52,8 @@ def build_version(version: Version, site: Path = SITE, build: Path = BUILD) -> P
     if result.returncode != 0:
         raise SpecError(f"bikeshed failed for {version.name}")
     (out_dir / "requirements.json").write_text(json.dumps(reg, indent=2) + "\n", encoding="utf-8")
-    reg_schema = json.loads(REGISTRY_SCHEMA.read_text(encoding="utf-8"))
+    # The published schema has the test schema's definitions written out, so a reader needs this one file.
+    reg_schema = inlined(json.loads(REGISTRY_SCHEMA.read_text(encoding="utf-8")), version.source_dir)
     reg_schema = {"$schema": reg_schema.pop("$schema"), "$id": f"{BASE_URL}/{version.site_path}/registry.schema.json", **reg_schema}
     (out_dir / "registry.schema.json").write_text(json.dumps(reg_schema, indent=2) + "\n", encoding="utf-8")
     remove_tree(out_dir / "conformance")

@@ -205,7 +205,7 @@ The schema always matches the specification. A change to the schema and the matc
 
 ### Tests as data
 
-Every requirement has tests, and every test is data. The build renders Appendix B, and the test list in each requirement block, from the same files that `tools/conformance.py` runs. `conformance/test.schema.json` in the draft's folder describes the format of `test.json`, and the build validates every test against it. The build's validator knows a subset of JSON Schema, and the build fails when the schema uses a keyword outside it. A release copies it with the tests, so each version keeps the format its tests were written in. Like the ruleset schema, its `$id` is the URL it is published at, such as `https://spec.openlint.org/v1/draft/conformance/test.schema.json`, and a release's copy takes the release's URL.
+Every requirement has tests, and every test is data. The build renders Appendix B, and the test list in each requirement block, from the same files that `tools/conformance.py` runs. `conformance/test.schema.json` in the draft's folder describes the format of `test.json`, and the build validates every test against it. The build's validator knows a subset of JSON Schema, and the build fails when the schema uses a keyword outside it. A release copies it with the tests, so each version keeps the format its tests were written in. Like the ruleset schema, its `$id` is the URL it is published at, such as `https://spec.openlint.org/v1/draft/conformance/test.schema.json`, and a release's copy takes the release's URL. The registry schema refers to it for the fields a test shares with `test.json`, and the published registry schema has those written out, so it stands alone.
 
 A test is a directory, `conformance/<topic>/<name>/` in the draft's folder, and its identifier is `/conf/<topic>/<name>`. Its topic is the ruleset key or linting step the test exercises, which can differ from its requirements' topic: most tests of `/req/ruleset/schema` are filed under the key they check. The directory holds `test.json` and the fixtures. A test for a ruleset requirement expects the ruleset to be valid or invalid:
 
@@ -232,15 +232,15 @@ A test for a linter requirement expects results, or expects the linter to reject
 }
 ```
 
-| Field      | Meaning                                                                                                                                                        |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `for`      | The requirements the test covers. They all belong to one class.                                                                                                |
-| `class`    | The conformance class of the requirements in `for`, by its name without `/conf/`, such as `ruleset-core`. The build checks it.                                 |
-| `purpose`  | One sentence that says what conforms.                                                                                                                          |
-| `ruleset`  | The ruleset fixture. The default is `ruleset.yaml`.                                                                                                            |
-| `document` | The document fixture, for a linter test. A ruleset test has none, and the runner lints an empty document.                                                      |
-| `files`    | Other fixtures the test needs, such as an extended ruleset or a custom function.                                                                               |
-| `expect`   | `{"ruleset": "valid"}`, `{"ruleset": "invalid"}`, `{"rejected": true}`, or `{"results": [...]}`, with `"ordered": true` when the order of the results matters. |
+| Field      | Meaning                                                                                                                                                                                |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `for`      | The requirements the test covers. They all belong to one class.                                                                                                                        |
+| `class`    | The conformance class of the requirements in `for`, by its name without `/conf/`, such as `ruleset-core`. The build checks it.                                                         |
+| `purpose`  | One sentence that says what conforms.                                                                                                                                                  |
+| `ruleset`  | The ruleset fixture. The default is `ruleset.yaml`.                                                                                                                                    |
+| `document` | The document fixture, for a linter test. A ruleset test has none, and the runner lints an empty document.                                                                              |
+| `files`    | Other fixtures the test needs, such as an extended ruleset or a custom function.                                                                                                       |
+| `expect`   | `{"ruleset": "valid"}`, `{"ruleset": "invalid"}`, `{"rejected": true}`, or `{"results": [...]}`, with `"ordered": true` when the order of the results matters. The default is `false`. |
 
 The linter has to produce as many results as `results` lists. Each listed entry has to match one actual result on the fields the entry names. `"has"` lists fields that have to be present, whatever their value. `"${document}"` stands for the absolute path of the document fixture. Fixture names are paths inside the test directory; a name that leaves it, or a symbolic link, fails the build.
 

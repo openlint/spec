@@ -28,9 +28,9 @@ A test for a ruleset requirement runs the linter on an empty document and
 passes when the linter loads (valid) or rejects (invalid) the ruleset. A test
 for a linter requirement compares the results with the expectation: the same
 number of results, each expected entry matching one actual result on the
-fields it names, in any order unless the expectation sets "ordered". In an
-expected entry, "has" lists fields that must be present and "${document}"
-stands for the absolute path of the document fixture.
+fields it names, in any order unless the expectation sets "ordered" to true.
+In an expected entry, "has" lists fields that must be present and
+"${document}" stands for the absolute path of the document fixture.
 """
 
 from __future__ import annotations
