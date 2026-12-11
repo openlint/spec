@@ -331,13 +331,13 @@ This section is about GitHub issues, not the `Issue:` paragraphs of a draft. A p
 
 Each GitHub issue takes exactly one kind label. The kind says what the change does to linters and rulesets.
 
-| Label             | Apply when                                                                             |
-| ----------------- | -------------------------------------------------------------------------------------- |
-| `behavior change` | Linters would report different results, or accept or reject different rulesets.        |
-| `clarification`   | The text is silent or wrong about what Spectral and OpenLint do today.                 |
-| `conformance`     | The change is to the conformance tests or their runner, and no requirement changes.    |
-| `editorial`       | The change is to wording, markup, or examples, and no requirement changes its meaning. |
-| `meta`            | The change is to the build, CI, publishing, or the documents of this repository.       |
+| Label             | Apply when                                                                                               |
+| ----------------- | -------------------------------------------------------------------------------------------------------- |
+| `behavior change` | Linters would report different results, or accept or reject different rulesets.                          |
+| `clarification`   | The text is silent or wrong about what Spectral and OpenLint do today.                                   |
+| `conformance`     | The change is to the conformance tests, or to how this repository runs them, and no requirement changes. |
+| `editorial`       | The change is to wording, markup, or examples, and no requirement changes its meaning.                   |
+| `meta`            | The change is to the build, CI, publishing, or the documents of this repository.                         |
 
 - Write one point per GitHub issue. When an issue holds more than one point, use the first kind in the table that applies.
 - A bug in a linter does not make a change a `behavior change`. The bug gets an issue in the repository of that linter.
@@ -355,7 +355,7 @@ A needs label says what stops the work. Remove it when the need is met.
 
 ### Milestones
 
-A milestone has the name of a release. A GitHub issue that targets no release, such as work on the runner, has no milestone.
+A milestone has the name of a release. A GitHub issue that targets no release, such as work on the build, has no milestone.
 
 | Milestone | Holds                                                                                                      |
 | --------- | ---------------------------------------------------------------------------------------------------------- |
@@ -364,7 +364,7 @@ A milestone has the name of a release. A GitHub issue that targets no release, s
 
 - A change that only changes results can move to a 1.x release when the community has agreed on what a breaking change is.
 - An addition that keeps every existing ruleset valid can go into a 1.x release. It gets a milestone when that release is planned, with the name of the release, such as `1.1.0`.
-- A GitHub issue with points for both milestones takes `1.0.0`. When its 1.0.0 points are closed, move it to `2.0.0` or split it.
+- A GitHub issue with points for both milestones takes `1.0.0`. When its 1.0.0 points are closed, move it to `2.0.0` or split it. Such an issue can thus have the kind `behavior change` and the milestone `1.0.0`: the kind is the first in the table that applies, and the milestone is the earliest release.
 - A milestone is not the full list of what stops a release. `tools/release.py` also refuses a release while the draft holds an `Issue:` paragraph or a `proposed` requirement.
 
 ## Before you open a pull request
