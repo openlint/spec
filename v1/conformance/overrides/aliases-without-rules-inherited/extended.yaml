@@ -1,0 +1,6 @@
+rules:
+  extended-rule:
+    given: $.info
+    then:
+      field: description
+      function: truthy

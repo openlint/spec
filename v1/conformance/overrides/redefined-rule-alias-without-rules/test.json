@@ -1,0 +1,22 @@
+{
+  "for": [
+    "/req/overrides/aliases-redefined-rule"
+  ],
+  "class": "linter-core",
+  "purpose": "When no override that applies has `rules`, a rule in the ruleset's own `rules` that an override's `extends` also provides uses the override's alias, not the alias of the extended ruleset.",
+  "ruleset": "ruleset.yaml",
+  "document": "document.yaml",
+  "files": [
+    "extended.yaml"
+  ],
+  "expect": {
+    "results": [
+      {
+        "code": "existing",
+        "path": [
+          "contact"
+        ]
+      }
+    ]
+  }
+}

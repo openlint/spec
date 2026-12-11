@@ -1,0 +1,21 @@
+aliases:
+  Subject:
+    - $.info
+rules:
+  existing:
+    given: $.info
+    then:
+      field: description
+      function: truthy
+overrides:
+  - files: ["**/*.yaml"]
+    extends: ./extended.yaml
+    aliases:
+      Subject:
+        - $.license
+    rules:
+      extended-rule:
+        given: "#Subject"
+        then:
+          field: title
+          function: truthy

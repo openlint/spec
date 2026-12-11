@@ -1,0 +1,9 @@
+aliases:
+  Subject:
+    - $.license
+rules:
+  existing:
+    given: "#Subject"
+    then:
+      field: title
+      function: truthy

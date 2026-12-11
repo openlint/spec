@@ -1,0 +1,6 @@
+rules:
+  base-rule:
+    given: $.info
+    then:
+      field: title
+      function: truthy

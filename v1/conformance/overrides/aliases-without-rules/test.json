@@ -1,0 +1,28 @@
+{
+  "for": [
+    "/req/overrides/aliases"
+  ],
+  "class": "linter-core",
+  "purpose": "When no override that applies has `rules`, a rule in the ruleset's own `rules` uses the override's alias, and a rule from the override's `extends` keeps the alias of its own ruleset.",
+  "ruleset": "ruleset.yaml",
+  "document": "document.yaml",
+  "files": [
+    "extended.yaml"
+  ],
+  "expect": {
+    "results": [
+      {
+        "code": "existing",
+        "path": [
+          "contact"
+        ]
+      },
+      {
+        "code": "extended-rule",
+        "path": [
+          "license"
+        ]
+      }
+    ]
+  }
+}

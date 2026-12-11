@@ -1,0 +1,28 @@
+{
+  "for": [
+    "/req/aliases/redefined-rule"
+  ],
+  "class": "linter-core",
+  "purpose": "A rule that a ruleset redefines keeps the alias of that ruleset for a document that an override applies to, when the override has `rules` and no Rule Object of that name.",
+  "ruleset": "ruleset.yaml",
+  "document": "document.yaml",
+  "files": [
+    "base.yaml"
+  ],
+  "expect": {
+    "results": [
+      {
+        "code": "base-rule",
+        "path": [
+          "info"
+        ]
+      },
+      {
+        "code": "added",
+        "path": [
+          "contact"
+        ]
+      }
+    ]
+  }
+}

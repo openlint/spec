@@ -270,8 +270,8 @@ The conformance runner takes the linter as a command template. `{ruleset}` and `
 # OpenLint, after `yarn && yarn build` in a checkout of openlint/openlint next to this one
 tools/conformance.py v1 --linter 'node ../openlint/packages/cli/dist/index.js lint -r {ruleset} -f json {document}'
 
-# Spectral, after `npm install @stoplight/spectral-cli@6.17.0` in a scratch directory (the version CI pins)
-tools/conformance.py v1 --linter 'node <scratch>/node_modules/@stoplight/spectral-cli/dist/index.js lint -r {ruleset} -f json {document}'
+# Spectral, after `npm ci --prefix tools/spectral` (the release and dependency tree CI locks)
+tools/conformance.py v1 --linter 'node tools/spectral/node_modules/@stoplight/spectral-cli/dist/index.js lint -r {ruleset} -f json {document}'
 ```
 
 A full run takes about two minutes per linter. While you work, add `--only <prefix>` to run only the tests whose identifier starts with that prefix, such as `--only /conf/given`.

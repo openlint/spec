@@ -1,0 +1,23 @@
+{
+  "for": [
+    "/req/overrides/aliases"
+  ],
+  "class": "linter-core",
+  "purpose": "When one override that applies has `rules`, a rule in the ruleset's own `rules` keeps the ruleset's alias, also when another override that applies has no `rules` and declares the name.",
+  "ruleset": "ruleset.yaml",
+  "document": "document.yaml",
+  "files": [
+    "extended.yaml"
+  ],
+  "expect": {
+    "results": [
+      {
+        "code": "existing",
+        "path": [
+          "info"
+        ],
+        "severity": 0
+      }
+    ]
+  }
+}
