@@ -1,0 +1,8 @@
+aliases:
+  Subject:
+    - $.info
+rules:
+  base-rule:
+    given: "#Subject"
+    then:
+      function: truthy

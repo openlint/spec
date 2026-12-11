@@ -1,0 +1,23 @@
+aliases:
+  Subject:
+    - $.info
+rules:
+  existing:
+    given: $.info
+    then:
+      field: description
+      function: truthy
+overrides:
+  - files: ["**/*.yaml"]
+    aliases:
+      Subject:
+        - $.license
+    rules:
+      existing: error
+  - files: ["document.*"]
+    rules:
+      added:
+        given: "#Subject"
+        then:
+          field: title
+          function: truthy

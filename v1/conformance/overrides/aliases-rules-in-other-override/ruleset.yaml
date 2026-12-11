@@ -1,0 +1,18 @@
+aliases:
+  Subject:
+    - $.info
+rules:
+  existing:
+    given: "#Subject"
+    then:
+      field: title
+      function: truthy
+overrides:
+  - files: ["**/*.yaml"]
+    extends: ./extended.yaml
+    aliases:
+      Subject:
+        - $.contact
+  - files: ["document.*"]
+    rules:
+      existing: error

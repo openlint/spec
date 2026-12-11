@@ -1,0 +1,18 @@
+rules:
+  existing:
+    given: $.info
+    then:
+      function: truthy
+overrides:
+  - files: ["**/*.yaml"]
+    aliases:
+      Subject:
+        - $.info
+    rules:
+      existing: error
+  - files: ["**/*.yaml"]
+    rules:
+      added:
+        given: "#Subject"
+        then:
+          function: truthy

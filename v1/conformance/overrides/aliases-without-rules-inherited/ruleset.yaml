@@ -1,0 +1,16 @@
+extends: ./base.yaml
+aliases:
+  Subject:
+    - $.info
+rules:
+  base-rule:
+    given: "#Subject"
+    then:
+      field: title
+      function: truthy
+overrides:
+  - files: ["**/*.yaml"]
+    extends: ./extended.yaml
+    aliases:
+      Subject:
+        - $.contact

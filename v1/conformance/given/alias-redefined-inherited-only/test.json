@@ -3,7 +3,7 @@
     "/req/given/alias-defined"
   ],
   "class": "ruleset-core",
-  "purpose": "A rule that redefines an inherited rule with an alias only the extending ruleset declares is invalid.",
+  "purpose": "A rule that redefines an inherited rule with an alias only the inherited ruleset declares is invalid.",
   "ruleset": "ruleset.yaml",
   "files": [
     "base.yaml"

@@ -1,0 +1,14 @@
+{
+  "for": [
+    "/req/given/alias-defined"
+  ],
+  "class": "ruleset-core",
+  "purpose": "A rule in the ruleset's own `rules` referencing an alias that only an override declares is invalid.",
+  "ruleset": "ruleset.yaml",
+  "files": [
+    "extended.yaml"
+  ],
+  "expect": {
+    "ruleset": "invalid"
+  }
+}

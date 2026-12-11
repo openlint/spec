@@ -1,0 +1,19 @@
+{
+  "for": [
+    "/req/overrides/aliases"
+  ],
+  "class": "linter-core",
+  "purpose": "A new rule that an override defines uses the alias of a later override for the same document when both overrides declare the name.",
+  "ruleset": "ruleset.yaml",
+  "document": "document.yaml",
+  "expect": {
+    "results": [
+      {
+        "code": "added",
+        "path": [
+          "license"
+        ]
+      }
+    ]
+  }
+}

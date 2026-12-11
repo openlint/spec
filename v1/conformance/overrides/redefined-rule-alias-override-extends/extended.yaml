@@ -1,0 +1,9 @@
+aliases:
+  Subject:
+    - $.contact
+rules:
+  extended-rule:
+    given: "#Subject"
+    then:
+      field: title
+      function: truthy

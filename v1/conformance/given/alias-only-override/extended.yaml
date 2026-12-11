@@ -1,0 +1,5 @@
+rules:
+  extended-rule:
+    given: $.info
+    then:
+      function: truthy

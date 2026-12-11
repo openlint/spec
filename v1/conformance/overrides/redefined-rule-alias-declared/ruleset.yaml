@@ -1,6 +1,6 @@
 aliases:
-  B:
-    - $.info
+  Subject:
+    - $.contact
 rules:
   r:
     given: $.info
@@ -11,7 +11,7 @@ overrides:
   - files: ["**/*.yaml"]
     rules:
       r:
-        given: "#B"
+        given: "#Subject"
         then:
           field: title
           function: truthy

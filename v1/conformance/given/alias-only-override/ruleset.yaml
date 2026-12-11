@@ -1,0 +1,11 @@
+rules:
+  existing:
+    given: "#Subject"
+    then:
+      function: truthy
+overrides:
+  - files: ["**/*.yaml"]
+    extends: ./extended.yaml
+    aliases:
+      Subject:
+        - $.info
