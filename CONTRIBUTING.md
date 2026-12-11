@@ -323,6 +323,50 @@ To cut a release, run `tools/release.py <version>`. It cuts the release from the
 
 It refuses to overwrite a release that exists. Record what changed since the last release in Appendix C of the draft.
 
+## Label issues and pull requests
+
+This section is about GitHub issues, not the `Issue:` paragraphs of a draft. A person with triage rights applies the labels and the milestone. A GitHub issue without a kind label is not triaged yet.
+
+### Kind
+
+Each GitHub issue takes exactly one kind label. The kind says what the change does to linters and rulesets.
+
+| Label             | Apply when                                                                                               |
+| ----------------- | -------------------------------------------------------------------------------------------------------- |
+| `behavior change` | Linters would report different results, or accept or reject different rulesets.                          |
+| `clarification`   | The text is silent or wrong about what Spectral and OpenLint do today.                                   |
+| `conformance`     | The change is to the conformance tests, or to how this repository runs them, and no requirement changes. |
+| `editorial`       | The change is to wording, markup, or examples, and no requirement changes its meaning.                   |
+| `meta`            | The change is to the build, CI, publishing, or the documents of this repository.                         |
+
+- Write one point per GitHub issue. When an issue holds more than one point, use the first kind in the table that applies.
+- A bug in a linter does not make a change a `behavior change`. The bug gets an issue in the repository of that linter.
+- `behavior change` does not say that a change is breaking. What counts as a breaking change is discussed in [#12](https://github.com/orgs/openlint/discussions/12).
+- A pull request takes `behavior change` when it adds or changes a `proposed` requirement. The label tells reviewers that the community has to approve the change. The other kind labels are optional on a pull request.
+
+### Needs
+
+A needs label says what stops the work. Remove it when the need is met.
+
+| Label            | Apply when                                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| `needs decision` | The next step is a choice by the community, and the issue is ready for the office hours agenda. |
+| `needs tests`    | A behavior is not tested, or a requirement has no test that a wrong linter would fail.          |
+
+### Milestones
+
+A milestone has the name of a release. A GitHub issue that targets no release, such as work on the build, has no milestone.
+
+| Milestone | Holds                                                                                                      |
+| --------- | ---------------------------------------------------------------------------------------------------------- |
+| `1.0.0`   | Each change that 1.0.0 will contain, and each decision that 1.0.0 needs.                                   |
+| `2.0.0`   | Each change that rejects a ruleset that is valid today. By default, also each change that changes results. |
+
+- A change that only changes results can move to a 1.x release when the community has agreed on what a breaking change is.
+- An addition that keeps every existing ruleset valid can go into a 1.x release. It gets a milestone when that release is planned, with the name of the release, such as `1.1.0`.
+- A GitHub issue with points for both milestones takes `1.0.0`. When its 1.0.0 points are closed, move it to `2.0.0` or split it. Such an issue can thus have the kind `behavior change` and the milestone `1.0.0`: the kind is the first in the table that applies, and the milestone is the earliest release.
+- A milestone is not the full list of what stops a release. `tools/release.py` also refuses a release while the draft holds an `Issue:` paragraph or a `proposed` requirement.
+
 ## Before you open a pull request
 
 1. Run `tools/build.py`, and fix every problem it reports.
