@@ -1,0 +1,11 @@
+{
+  "for": [
+    "/req/given/alias-defined"
+  ],
+  "class": "ruleset-core",
+  "purpose": "A rule in an override referencing an alias that only another override declares is invalid.",
+  "ruleset": "ruleset.yaml",
+  "expect": {
+    "ruleset": "invalid"
+  }
+}
