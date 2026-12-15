@@ -539,10 +539,10 @@ Note: `tags`, `type`, and `extensions` carry no behavior in this specification. 
 The value of `given` is a [=path expression=] or a non-empty array of them. A path expression that begins with `$` is a JSONPath expression, and one that begins with `#` is an [=alias reference=].
 
 <div class=req id="/req/given/alias-defined" data-class=ruleset-core>
-An [=alias reference=] in a [=rule=] MUST name an [=alias=] declared under `aliases` in the [=ruleset=] whose `rules` contain the rule or, for a rule in a file-scoped [=override=], in that override or that ruleset. When the rule redefines a rule inherited through `extends`, the ruleset that defines the inherited rule MUST declare that alias too.
+An [=alias reference=] in a [=rule=] MUST name an [=alias=] declared under `aliases` in the [=ruleset=] whose `rules` contain the rule or, for a rule in a file-scoped [=override=], in that override or that ruleset.
 </div>
 
-Issue: A redefined rule keeps resolving its alias references against the ruleset that first defined it, so redefining an inherited rule with an alias reference works only when both rulesets declare the alias, and then uses the inherited ruleset's. Resolving against the redefining ruleset's aliases would let an extending ruleset retarget a rule with aliases of its own. See <a href="https://github.com/orgs/openlint/discussions/2">discussion #2</a>.
+A Rule Object that redefines an inherited rule is in the `rules` of the redefining ruleset. That ruleset has to declare the aliases the Rule Object references, whether or not the inherited ruleset declares them. <a href="#/req/aliases/redefined-rule">/req/aliases/redefined-rule</a> states which aliases a linter then uses.
 
 A bare property name such as `paths` is not a path expression. It begins with neither `$` nor `#`, so the ruleset schema rejects it, and so does a conforming linter.
 
@@ -853,11 +853,24 @@ For a [=document=] a file-scoped [=override=] applies to, a [=linter=] MUST load
 
 Issue: An override with `extends` and no `rules` drops, for the documents it matches, every rule the ruleset inherits through its own `extends`, while its own `rules` stay. With `rules`, it adds to them. Adding in both cases would make the two forms consistent. Tracked in <a href="https://github.com/openlint/spec/issues/9">spec#9</a>.
 
+Several file-scoped overrides can apply to one document. The two requirements below take the file-scoped overrides that apply to a document together.
+
+The combined aliases are the `aliases` of the ruleset and of each of those overrides. For a name that several of them declare, an override takes precedence over the ruleset, and a later override in array order over an earlier one. This does not change which aliases a rule can reference. <a href="#/req/given/alias-defined">/req/given/alias-defined</a> requires the ruleset to declare each alias that a rule in its own `rules` references, and an override or the ruleset to declare each alias that a rule in that override references.
+
+The two requirements are about these Rule Objects:
+
+- When at least one of those overrides has `rules`, they are the Rule Objects in the `rules` of those overrides. Such a Rule Object redefines a rule when the ruleset defines or inherits a rule of that name, or when one of those overrides inherits one through its `extends`. Otherwise it defines a new rule.
+- When none of those overrides has `rules`, they are the Rule Objects in the ruleset's own `rules`. Such a Rule Object redefines a rule when one of those overrides inherits a rule of that name through its `extends`. Otherwise it defines a new rule, because <a href="#/req/overrides/extends">/req/overrides/extends</a> then replaces the rules that the ruleset inherits.
+
 <div class=req id="/req/overrides/aliases" data-class=linter-core>
-For a [=document=] a file-scoped [=override=] applies to, a [=linter=] MUST resolve the [=alias references=] of each rule the override defines and the ruleset does not against the override's `aliases` and the ruleset's, the override's alias taking precedence for a name both declare, and MUST resolve the alias references of every other rule as if the override declared no aliases.
+For a [=document=] that file-scoped [=overrides=] apply to, a [=linter=] MUST resolve the [=alias references=] of each new rule that one of the Rule Objects named above defines against the combined aliases, and MUST resolve the alias references of each rule that none of those Rule Objects defines or redefines as if no override declared aliases.
 </div>
 
-Issue: An alias declared in an override does not reach the rules the ruleset defines, so overriding an alias by name changes nothing for them. The previous document said an override's aliases merge by name with the ruleset's. Applying them to every rule, for the documents the override matches, would make that true. See <a href="https://github.com/orgs/openlint/discussions/2">discussion #2</a>.
+Note: An alias declared in an override reaches a rule in the ruleset's own `rules` for which no override has a Rule Object only when none of the overrides that apply to the document has `rules`. In every other case, overriding an alias by name changes nothing for such a rule.
+
+<div class=req id="/req/overrides/aliases-redefined-rule" data-class=linter-core data-status=proposed>
+For a [=document=] that file-scoped [=overrides=] apply to, a [=linter=] MUST resolve the [=alias references=] of each rule that one of the Rule Objects named above redefines against the combined aliases.
+</div>
 
 <div class=req id="/req/overrides/reject-foreign-property" data-class=linter-core>
 For a [=document=] a [=file-scoped override=] applies to, a [=linter=] MUST reject the [=ruleset=] when the override has a property the Ruleset Object does not have.
@@ -867,15 +880,11 @@ For a [=document=] a [=file-scoped override=] applies to, a [=linter=] MUST reje
 For a [=document=] a [=file-scoped override=] applies to, a [=linter=] MUST reject the [=ruleset=] when a [=shorthand=] in the override's `rules` names a rule the ruleset neither defines nor inherits.
 </div>
 
-<div class=req id="/req/overrides/reject-undeclared-alias" data-class=linter-core>
-For a [=document=] a [=file-scoped override=] applies to, a [=linter=] MUST reject the [=ruleset=] when a rule the override redefines has an [=alias reference=] to an alias that the ruleset defining the rule does not declare.
-</div>
-
 <div class=req id="/req/overrides/checked-when-applied" data-class=linter-core>
-A [=linter=] MUST NOT reject a [=ruleset=] for the reasons in the three requirements above when the override applies to no [=document=] being linted.
+A [=linter=] MUST NOT reject a [=ruleset=] for the reasons in the two requirements above when the override applies to no [=document=] being linted.
 </div>
 
-Issue: These three checks run only when the override applies to a document, as they do in OpenLint. Whether a Rule Object in an override's `rules` merges with the rule it redefines, as <a href="#/req/rules/redefinition-merge">/req/rules/redefinition-merge</a> says for `extends`, or replaces it, is not tested. A ruleset with such an error loads without error until the first document the override matches. Everything else in an override is checked when the ruleset loads. Checking these three at load time too would report the error before any document matches. Tracked in <a href="https://github.com/openlint/spec/issues/9">spec#9</a>.
+Issue: These two checks run only when the override applies to a document, as they do in OpenLint. Whether a Rule Object in an override's `rules` merges with the rule it redefines, as <a href="#/req/rules/redefinition-merge">/req/rules/redefinition-merge</a> says for `extends`, or replaces it, is not tested. A ruleset with such an error loads without error until the first document the override matches. Everything else in an override is checked when the ruleset loads. Checking these two at load time too would report the error before any document matches. Tracked in <a href="https://github.com/openlint/spec/issues/9">spec#9</a>.
 
 <div class=req id="/req/overrides/pointer-scope" data-class=linter-core>
 For a pointer-scoped [=override=], a [=linter=] MUST apply the severities only to [=results=] whose path is at or below the location the pointer names.
@@ -1038,9 +1047,17 @@ When an [=alias=]'s [=path expressions=] contain [=alias references=], a [=linte
 For a scoped [=alias=], a [=linter=] MUST use the `given` of the last target whose `formats` include a format of the [=document=], and MUST match no node with it when no target does.
 </div>
 
-Note: Aliases are resolved against the ruleset that defines the rule, not the ruleset that extends it. A rule inherited through `extends` keeps the aliases of the ruleset it came from.
-
 Issue: Only the last matching target counts, so a document with two formats, such as `oas3` and `oas3_1`, uses one target even when two match. Using every matching target, or the first, would read more naturally as a list. See <a href="https://github.com/orgs/openlint/discussions/5">discussion #5</a>.
+
+Two rulesets can declare an alias of the same name, so which ruleset's aliases a rule uses decides what it selects.
+
+Note: A rule inherited through `extends` keeps its aliases when the extending ruleset adjusts it with a shorthand, and when the extending ruleset declares an alias of the same name. The requirement below covers a rule that a Rule Object redefines.
+
+A Rule Object that redefines an inherited rule writes a new `given`. <a href="#/req/given/alias-defined">/req/given/alias-defined</a> requires the redefining ruleset to declare the aliases that this `given` references. For a document that file-scoped overrides apply to, [[#applying-overrides]] states which rules use the combined aliases instead.
+
+<div class=req id="/req/aliases/redefined-rule" data-class=linter-core data-status=proposed>
+When a Rule Object in a [=ruleset=]'s own `rules` redefines a [=rule=] that the ruleset inherits through `extends`, a [=linter=] MUST resolve the [=alias references=] in the `given` of that Rule Object against the `aliases` of that ruleset, except where <a href="#/req/overrides/aliases">/req/overrides/aliases</a> or <a href="#/req/overrides/aliases-redefined-rule">/req/overrides/aliases-redefined-rule</a> requires the combined aliases.
+</div>
 
 ## Applying functions ## {#applying-functions}
 

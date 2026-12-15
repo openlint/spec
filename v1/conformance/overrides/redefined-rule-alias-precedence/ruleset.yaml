@@ -1,0 +1,20 @@
+aliases:
+  Subject:
+    - $.info
+rules:
+  r:
+    given: "#Subject"
+    then:
+      field: title
+      function: truthy
+overrides:
+  - files: ["**/*.yaml"]
+    aliases:
+      Subject:
+        - $.contact
+    rules:
+      r:
+        given: "#Subject"
+        then:
+          field: title
+          function: truthy

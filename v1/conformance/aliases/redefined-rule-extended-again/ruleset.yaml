@@ -1,0 +1,6 @@
+extends: ./middle.yaml
+aliases:
+  Subject:
+    - $.license
+rules:
+  base-rule: error

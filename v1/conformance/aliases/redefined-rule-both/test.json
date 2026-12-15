@@ -1,0 +1,22 @@
+{
+  "for": [
+    "/req/aliases/redefined-rule"
+  ],
+  "class": "linter-core",
+  "purpose": "A rule that redefines an inherited rule with an alias both rulesets declare selects the nodes of the extending ruleset's alias.",
+  "ruleset": "ruleset.yaml",
+  "document": "document.yaml",
+  "files": [
+    "base.yaml"
+  ],
+  "expect": {
+    "results": [
+      {
+        "code": "base-rule",
+        "path": [
+          "contact"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+extends: ./base.yaml
+overrides:
+  - files: ["**/*.yaml"]
+    aliases:
+      Contact:
+        - $.contact
+    rules:
+      base-rule:
+        given: "#Contact"
+        then:
+          field: title
+          function: truthy

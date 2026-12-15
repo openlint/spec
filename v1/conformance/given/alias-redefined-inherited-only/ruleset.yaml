@@ -1,0 +1,7 @@
+extends: ./base.yaml
+rules:
+  base-rule:
+    given: "#Subject"
+    then:
+      field: title
+      function: truthy

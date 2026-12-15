@@ -7,10 +7,11 @@ rules:
 overrides:
   - files: ["**/*.yaml"]
     aliases:
-      B:
-        - $.info
+      Contact:
+        - $.contact
     rules:
       r:
-        given: "#B"
+        given: "#Contact"
         then:
+          field: title
           function: truthy

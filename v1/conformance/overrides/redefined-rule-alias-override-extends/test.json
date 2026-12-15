@@ -1,0 +1,22 @@
+{
+  "for": [
+    "/req/overrides/aliases-redefined-rule"
+  ],
+  "class": "linter-core",
+  "purpose": "A rule from an override's `extends` that the override redefines uses the override's alias, not the alias of the extended ruleset or of the ruleset.",
+  "ruleset": "ruleset.yaml",
+  "document": "document.yaml",
+  "files": [
+    "extended.yaml"
+  ],
+  "expect": {
+    "results": [
+      {
+        "code": "extended-rule",
+        "path": [
+          "license"
+        ]
+      }
+    ]
+  }
+}

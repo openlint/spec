@@ -1,0 +1,19 @@
+{
+  "for": [
+    "/req/overrides/aliases-redefined-rule"
+  ],
+  "class": "linter-core",
+  "purpose": "A rule that an override redefines with an alias both the override and the ruleset declare selects the nodes of the override's alias.",
+  "ruleset": "ruleset.yaml",
+  "document": "document.yaml",
+  "expect": {
+    "results": [
+      {
+        "code": "r",
+        "path": [
+          "contact"
+        ]
+      }
+    ]
+  }
+}

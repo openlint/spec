@@ -1,0 +1,10 @@
+extends: ./base.yaml
+aliases:
+  Subject:
+    - $.contact
+rules:
+  base-rule:
+    given: "#Subject"
+    then:
+      field: title
+      function: truthy

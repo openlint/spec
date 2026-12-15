@@ -1,9 +1,9 @@
 {
   "for": [
-    "/req/overrides/reject-undeclared-alias"
+    "/req/overrides/aliases-redefined-rule"
   ],
   "class": "linter-core",
-  "purpose": "An override that redefines a rule with an alias the ruleset declares is loaded, and the redefined rule runs.",
+  "purpose": "A rule that an override redefines with an alias only the ruleset declares selects the nodes of that alias.",
   "ruleset": "ruleset.yaml",
   "document": "document.yaml",
   "expect": {
@@ -11,7 +11,7 @@
       {
         "code": "r",
         "path": [
-          "info"
+          "contact"
         ]
       }
     ]

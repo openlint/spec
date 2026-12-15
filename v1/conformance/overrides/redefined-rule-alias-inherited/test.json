@@ -1,0 +1,22 @@
+{
+  "for": [
+    "/req/overrides/aliases-redefined-rule"
+  ],
+  "class": "linter-core",
+  "purpose": "An inherited rule that an override redefines with an alias only the override declares selects the nodes of that alias.",
+  "ruleset": "ruleset.yaml",
+  "document": "document.yaml",
+  "files": [
+    "base.yaml"
+  ],
+  "expect": {
+    "results": [
+      {
+        "code": "base-rule",
+        "path": [
+          "contact"
+        ]
+      }
+    ]
+  }
+}

@@ -1,10 +1,10 @@
 extends: ./base.yaml
 aliases:
-  Y:
-    - $.info
+  Contact:
+    - $.contact
 rules:
   base-rule:
-    given: "#Y"
+    given: "#Contact"
     then:
       field: title
       function: truthy

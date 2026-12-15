@@ -1,0 +1,24 @@
+{
+  "for": [
+    "/req/aliases/redefined-rule"
+  ],
+  "class": "linter-core",
+  "purpose": "A redefined rule that a third ruleset inherits and adjusts with a shorthand keeps the aliases of the ruleset that redefined it.",
+  "ruleset": "ruleset.yaml",
+  "document": "document.yaml",
+  "files": [
+    "base.yaml",
+    "middle.yaml"
+  ],
+  "expect": {
+    "results": [
+      {
+        "code": "base-rule",
+        "path": [
+          "contact"
+        ],
+        "severity": 0
+      }
+    ]
+  }
+}
