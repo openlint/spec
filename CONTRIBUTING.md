@@ -33,7 +33,7 @@ The build generates the rest: the headers of requirement blocks, the property ta
 
 ### Install the tools
 
-Once, from the repository root, with Python 3.10 to 3.13 (CI uses 3.13; Bikeshed's `lxml` has no wheel for newer versions yet, so pip would try to compile it) and Node 24:
+Once, from the repository root, with Python 3.12 or later (CI uses 3.13) and Node 24:
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/bikeshed update
