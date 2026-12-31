@@ -4,7 +4,7 @@
   "description": "Checks the ruleset fixtures of the OpenLint ruleset specification against its JSON Schema.",
   "license": "Apache-2.0",
   "devDependencies": {
-    "ajv": "8.20.0",
+    "ajv": "8.21.0",
     "ajv-formats": "3.0.1",
     "yaml": "2.9.1"
   }
