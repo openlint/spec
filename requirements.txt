@@ -1,2 +1,2 @@
-bikeshed==9.0.0
+bikeshed==9.1.1
 ruff==0.17.8
